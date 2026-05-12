@@ -1,0 +1,454 @@
+{
+  "project": {
+    "name": "DropH",
+    "full_name": "Senior-Friendly Hospital Appointment Management System",
+    "short_name": "SF-HAMS",
+    "description": "A modern and senior-friendly hospital appointment management system designed to simplify appointment scheduling, reduce waiting times, and improve accessibility for elderly patients in Philippine healthcare facilities.",
+    "system_type": "Web-based Healthcare Appointment Management System",
+    "target_users": [
+      "Senior Citizens",
+      "Patients",
+      "Hospital Staff",
+      "Administrators",
+      "Doctors"
+    ],
+    "primary_goal": "Provide a clean, accessible, and efficient hospital appointment experience with priority support for senior citizens."
+  },
+
+  "tech_stack": {
+    "backend": {
+      "framework": "Laravel 13.x",
+      "language": "PHP 8.4+",
+      "api_type": "REST API",
+      "authentication": "Laravel Sanctum",
+      "architecture": "Service-based MVC Architecture",
+      "features": [
+        "RESTful APIs",
+        "Role-based access control",
+        "API resource responses",
+        "Form request validation",
+        "Queue jobs for notifications",
+        "Scheduled tasks for reminders",
+        "Secure authentication"
+      ]
+    },
+
+    "frontend": {
+      "framework": "Vue.js 3",
+      "build_tool": "Vite",
+      "state_management": "Pinia",
+      "router": "Vue Router",
+      "ui_framework": "Tailwind CSS",
+      "component_library": "ShadCN Vue or PrimeVue",
+      "design_style": "Minimalist, modern, clean, accessible, senior-friendly",
+      "features": [
+        "Responsive UI",
+        "Accessible large typography",
+        "High contrast mode",
+        "Simple navigation",
+        "Mobile-first layout",
+        "Modern dashboard design",
+        "Toast notifications",
+        "Dark mode support"
+      ]
+    },
+
+    "database": {
+      "database": "MySQL",
+      "management_tool": "phpMyAdmin",
+      "features": [
+        "Relational database structure",
+        "Indexed scheduling queries",
+        "Encrypted sensitive fields",
+        "Optimized appointment lookups"
+      ]
+    },
+
+    "deployment": {
+      "local_environment": [
+        "XAMPP",
+        "Composer",
+        "Node.js"
+      ],
+      "version_control": "Git + GitHub",
+      "server": "Apache/Nginx",
+      "future_cloud_options": [
+        "DigitalOcean",
+        "Render",
+        "Vercel",
+        "Laravel Forge"
+      ]
+    }
+  },
+
+  "system_modules": {
+    "authentication_module": {
+      "features": [
+        "User registration",
+        "Secure login/logout",
+        "Forgot password",
+        "Role-based authentication",
+        "Session management"
+      ]
+    },
+
+    "patient_module": {
+      "features": [
+        "Create and manage patient profiles",
+        "Book appointments",
+        "Reschedule appointments",
+        "Cancel appointments",
+        "View appointment history",
+        "Receive reminders",
+        "View doctor schedules"
+      ]
+    },
+
+    "senior_priority_module": {
+      "features": [
+        "Automatic senior citizen prioritization",
+        "Priority queue handling",
+        "Senior-friendly UI accessibility",
+        "Fast-track booking system"
+      ]
+    },
+
+    "doctor_module": {
+      "features": [
+        "Manage availability schedules",
+        "View patient appointments",
+        "Appointment status management",
+        "Consultation slot management"
+      ]
+    },
+
+    "admin_module": {
+      "features": [
+        "Dashboard analytics",
+        "Manage doctors",
+        "Manage schedules",
+        "Manage patients",
+        "Monitor appointments",
+        "Generate reports",
+        "System activity logs"
+      ]
+    },
+
+    "notification_module": {
+      "features": [
+        "Appointment reminders",
+        "SMS notifications",
+        "Email notifications",
+        "Status updates",
+        "Reminder scheduling"
+      ]
+    },
+
+    "reporting_module": {
+      "features": [
+        "Appointment statistics",
+        "Daily appointment reports",
+        "Senior citizen usage analytics",
+        "Doctor schedule reports",
+        "Export PDF/CSV reports"
+      ]
+    }
+  },
+
+  "core_features": [
+    {
+      "name": "Online Appointment Booking",
+      "description": "Patients can book appointments online using a simple and accessible interface."
+    },
+    {
+      "name": "Senior Citizen Priority Scheduling",
+      "description": "Senior citizens receive prioritization in queue handling and scheduling."
+    },
+    {
+      "name": "Doctor Schedule Viewing",
+      "description": "Patients can browse available doctors and schedules."
+    },
+    {
+      "name": "Automated Appointment Reminders",
+      "description": "SMS and notification reminders reduce missed appointments."
+    },
+    {
+      "name": "Patient Profile Management",
+      "description": "Patients can manage personal and appointment information securely."
+    },
+    {
+      "name": "Admin Dashboard",
+      "description": "Hospital staff can monitor and manage the entire scheduling system."
+    }
+  ],
+
+  "non_functional_requirements": {
+    "performance": {
+      "page_load_time": "Under 3 seconds",
+      "concurrent_users": 500
+    },
+
+    "security": {
+      "requirements": [
+        "Encrypted passwords",
+        "Secure authentication",
+        "CSRF protection",
+        "Role-based authorization",
+        "Input validation",
+        "Protected API endpoints"
+      ]
+    },
+
+    "usability": {
+      "requirements": [
+        "Large readable fonts",
+        "Simple navigation",
+        "Accessible button sizes",
+        "Minimal cognitive load",
+        "Mobile responsiveness"
+      ]
+    },
+
+    "availability": {
+      "uptime": "24/7 availability with minimal downtime"
+    }
+  },
+
+  "database_schema": {
+    "tables": [
+      {
+        "name": "users",
+        "fields": [
+          "id",
+          "name",
+          "email",
+          "password",
+          "role",
+          "phone_number",
+          "created_at",
+          "updated_at"
+        ]
+      },
+
+      {
+        "name": "patients",
+        "fields": [
+          "id",
+          "user_id",
+          "birthdate",
+          "gender",
+          "address",
+          "is_senior",
+          "emergency_contact",
+          "created_at",
+          "updated_at"
+        ]
+      },
+
+      {
+        "name": "doctors",
+        "fields": [
+          "id",
+          "name",
+          "specialization",
+          "email",
+          "phone_number",
+          "availability_status",
+          "created_at",
+          "updated_at"
+        ]
+      },
+
+      {
+        "name": "doctor_schedules",
+        "fields": [
+          "id",
+          "doctor_id",
+          "available_date",
+          "start_time",
+          "end_time",
+          "max_patients",
+          "created_at",
+          "updated_at"
+        ]
+      },
+
+      {
+        "name": "appointments",
+        "fields": [
+          "id",
+          "patient_id",
+          "doctor_id",
+          "schedule_id",
+          "appointment_date",
+          "status",
+          "priority_level",
+          "notes",
+          "created_at",
+          "updated_at"
+        ]
+      },
+
+      {
+        "name": "notifications",
+        "fields": [
+          "id",
+          "user_id",
+          "type",
+          "message",
+          "is_read",
+          "created_at"
+        ]
+      }
+    ]
+  },
+
+  "frontend_pages": [
+    "Landing Page",
+    "Login Page",
+    "Register Page",
+    "Patient Dashboard",
+    "Admin Dashboard",
+    "Doctor Dashboard",
+    "Appointment Booking Page",
+    "Doctor Schedule Page",
+    "Appointment History Page",
+    "Profile Settings Page",
+    "Notification Center"
+  ],
+
+  "ui_ux_guidelines": {
+    "design_principles": [
+      "Minimalist",
+      "Clean layout",
+      "Large typography",
+      "High accessibility",
+      "Consistent spacing",
+      "Soft color palette",
+      "Modern healthcare aesthetics"
+    ],
+
+    "recommended_colors": {
+      "primary": "#2563EB",
+      "secondary": "#0F172A",
+      "accent": "#14B8A6",
+      "background": "#F8FAFC",
+      "surface": "#FFFFFF"
+    },
+
+    "ui_preferences": [
+      "Rounded cards",
+      "Soft shadows",
+      "Simple forms",
+      "Large buttons",
+      "Clear visual hierarchy",
+      "Minimal clutter"
+    ]
+  },
+
+  "api_structure": {
+    "base_url": "/api/v1",
+    "sample_endpoints": [
+      {
+        "method": "POST",
+        "endpoint": "/auth/login"
+      },
+      {
+        "method": "POST",
+        "endpoint": "/auth/register"
+      },
+      {
+        "method": "GET",
+        "endpoint": "/appointments"
+      },
+      {
+        "method": "POST",
+        "endpoint": "/appointments/book"
+      },
+      {
+        "method": "PUT",
+        "endpoint": "/appointments/{id}/reschedule"
+      },
+      {
+        "method": "DELETE",
+        "endpoint": "/appointments/{id}"
+      },
+      {
+        "method": "GET",
+        "endpoint": "/doctors/schedules"
+      },
+      {
+        "method": "GET",
+        "endpoint": "/admin/reports"
+      }
+    ]
+  },
+
+  "recommended_folder_structure": {
+    "backend": {
+      "app": [
+        "Http/Controllers",
+        "Models",
+        "Services",
+        "Repositories",
+        "Notifications",
+        "Policies"
+      ],
+      "routes": [
+        "api.php",
+        "web.php"
+      ],
+      "database": [
+        "migrations",
+        "seeders",
+        "factories"
+      ]
+    },
+
+    "frontend": {
+      "src": [
+        "components",
+        "views",
+        "layouts",
+        "router",
+        "stores",
+        "services",
+        "composables",
+        "assets"
+      ]
+    }
+  },
+
+  "development_guidelines": {
+    "coding_style": [
+      "Clean architecture",
+      "Reusable components",
+      "Modular services",
+      "RESTful API standards",
+      "Consistent naming conventions"
+    ],
+
+    "best_practices": [
+      "Use Laravel Form Requests for validation",
+      "Use API Resources for response formatting",
+      "Use Pinia for state management",
+      "Use reusable Vue components",
+      "Implement loading states",
+      "Handle API errors gracefully",
+      "Use database seeders for demo data"
+    ]
+  },
+
+  "future_improvements": [
+    "Telemedicine integration",
+    "Mobile application",
+    "Online payment support",
+    "Medical records integration",
+    "AI-based scheduling recommendations",
+    "QR code appointment verification"
+  ],
+
+  "prompt_goal_for_cursor": {
+    "instruction": "Generate a complete full-stack Senior-Friendly Hospital Appointment Management System using Laravel 13.x backend, Vue.js frontend, MySQL database, and Tailwind CSS. The application must be modern, aesthetic, accessible, responsive, modular, and production-ready. Prioritize simplicity, senior-friendly UX, clean architecture, secure authentication, RESTful APIs, elegant dashboard interfaces, and maintainable code structure."
+  }
+}

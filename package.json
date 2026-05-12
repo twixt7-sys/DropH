@@ -1,0 +1,19 @@
+{
+    "$schema": "https://json.schemastore.org/package.json",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "prebuild": "node -e \"try{require('fs').unlinkSync('public/hot')}catch(e){}\"",
+        "build": "vite build",
+        "build:frontend": "npm run build --prefix frontend",
+        "dev": "vite",
+        "dev:frontend": "npm run dev --prefix frontend"
+    },
+    "devDependencies": {
+        "@tailwindcss/vite": "^4.0.0",
+        "concurrently": "^9.0.1",
+        "laravel-vite-plugin": "^3.1",
+        "tailwindcss": "^4.0.0",
+        "vite": "^8.0.0"
+    }
+}

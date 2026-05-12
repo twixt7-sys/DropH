@@ -1,0 +1,52 @@
+@import 'tailwindcss';
+
+@source '../**/*.vue';
+@source '../**/*.js';
+
+@custom-variant dark (&:where(.dark, .dark *));
+@custom-variant hc (&:where(.high-contrast, .high-contrast *));
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+:root {
+    --dh-bg: #f8fafc;
+    --dh-surface: #ffffff;
+    --dh-primary: #2563eb;
+    --dh-accent: #14b8a6;
+    --dh-muted: #64748b;
+}
+
+.dark {
+    --dh-bg: #0f172a;
+    --dh-surface: #1e293b;
+    --dh-muted: #94a3b8;
+}
+
+.high-contrast {
+    --dh-bg: #000000;
+    --dh-surface: #0a0a0a;
+    --dh-primary: #3b82f6;
+    --dh-accent: #2dd4bf;
+    --dh-muted: #e2e8f0;
+}
+
+@layer components {
+    .dh-input {
+        @apply w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-lg text-slate-900 outline-none ring-blue-500/30 focus:ring-4 dark:border-slate-600 dark:bg-slate-900 dark:text-white;
+    }
+
+    .dh-btn-primary {
+        @apply inline-flex items-center justify-center rounded-2xl bg-blue-600 px-6 py-3 text-lg font-semibold text-white shadow hover:bg-blue-700 disabled:opacity-50;
+    }
+
+    .dh-btn-ghost {
+        @apply inline-flex items-center justify-center rounded-2xl border border-slate-300 bg-white px-5 py-2.5 text-base font-semibold text-slate-800 hover:bg-slate-50 dark:border-slate-600 dark:bg-slate-900 dark:text-white dark:hover:bg-slate-800;
+    }
+
+    .dh-card {
+        @apply rounded-3xl border border-slate-200 bg-[var(--dh-surface)] p-6 shadow-sm dark:border-slate-700;
+    }
+}

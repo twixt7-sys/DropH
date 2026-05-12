@@ -1,0 +1,38 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: droph-mysql
+    restart: unless-stopped
+    ports:
+      - "${MYSQL_PUBLISH_PORT:-3306}:3306"
+    environment:
+      MYSQL_DATABASE: "${MYSQL_DATABASE:-droph}"
+      MYSQL_USER: "${MYSQL_USER:-droph}"
+      MYSQL_PASSWORD: "${MYSQL_PASSWORD:-droph}"
+      MYSQL_ROOT_PASSWORD: "${MYSQL_ROOT_PASSWORD:-root}"
+    volumes:
+      - droph-mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 15s
+
+  phpmyadmin:
+    image: phpmyadmin:5
+    container_name: droph-phpmyadmin
+    restart: unless-stopped
+    ports:
+      - "${PHPMYADMIN_PUBLISH_PORT:-8080}:80"
+    environment:
+      PMA_HOST: mysql
+      PMA_USER: root
+      PMA_PASSWORD: "${MYSQL_ROOT_PASSWORD:-root}"
+      UPLOAD_LIMIT: 64M
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+volumes:
+  droph-mysql-data:
