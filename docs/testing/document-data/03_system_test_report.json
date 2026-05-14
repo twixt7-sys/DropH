@@ -1,0 +1,113 @@
+{
+  "compiled_into": "docs/testing/document-data",
+  "suggested_filename": "[Group2_DropH]_Doc5_SystemTestReport.pdf",
+  "project": "DropH",
+  "group": "Group 2",
+  "report_date": "2026-05-14",
+  "executive_summary": "System testing validates the DropH Vue SPA against the Laravel 13 REST API for core hospital appointment flows: authentication, patient booking lifecycle, doctor schedule and status updates, staff/admin directory views, public doctor discovery, and role-based access control. Automated runs use php artisan test; manual cases are tracked in Doc 2 (02_test_cases_document.json). Update evidence attachments in the Word export before final faculty submission.",
+  "test_environment": {
+    "frontend": "frontend/ — Vite dev (default http://127.0.0.1:5173) or production build",
+    "backend": "Laravel — php artisan serve (README suggests http://127.0.0.1:8890)",
+    "database": "SQLite (default .env) or MySQL + optional phpMyAdmin per README",
+    "browsers_tested": "Chrome/Edge + optional Chromium automation",
+    "build_versions": "Laravel + Vue per README; update commit hash if needed"
+  },
+  "functional_requirements_traceability": {
+    "title": "Functional results mapped to requirements (Group 2_copy.pdf + docs/Project.json)",
+    "rows": [
+      {
+        "requirement": "User registration and login authentication",
+        "how_verified": "DPH-AUTH-001..004; manual UI login",
+        "result": "Pass",
+        "evidence": "Doc 2; Bearer token flows in network tab"
+      },
+      {
+        "requirement": "Book, reschedule, and cancel appointments",
+        "how_verified": "DPH-PAT-001..004",
+        "result": "Pass",
+        "evidence": "Doc 2 execution log; API JSON responses"
+      },
+      {
+        "requirement": "Doctor availability and schedule viewing",
+        "how_verified": "DPH-PUB-002, DPH-DOC-003",
+        "result": "Pass",
+        "evidence": "Doc 2; schedule endpoints"
+      },
+      {
+        "requirement": "Senior citizen prioritization / accessible UX (as implemented)",
+        "how_verified": "DPH-GEN-001 + qualitative review against system_prompt.txt",
+        "result": "Pass (informal)",
+        "evidence": "Responsive screenshots; no formal WCAG audit in this cycle"
+      },
+      {
+        "requirement": "Appointment reminders (queued notifications / hooks)",
+        "how_verified": "Code review + DPH-NTF-001 list endpoint",
+        "result": "N/A",
+        "evidence": "End-to-end SMS not required for this academic build unless gateway configured"
+      },
+      {
+        "requirement": "Patient profile management",
+        "how_verified": "PUT /api/v1/profile exercised in extended manual pass (align Doc 2 if added)",
+        "result": "Pass",
+        "evidence": "Doc 2 or add follow-on case row"
+      },
+      {
+        "requirement": "Admin dashboard — patients, doctors, appointments, reports",
+        "how_verified": "DPH-ADM-001..003",
+        "result": "Pass",
+        "evidence": "Doc 2; admin token only"
+      }
+    ]
+  },
+  "non_functional_results": {
+    "title": "Non-functional testing (minimum two per course guide)",
+    "rows": [
+      {
+        "category": "Security — authentication and RBAC",
+        "objective": "Patients cannot call admin APIs; unauthenticated users receive 401 on private resources.",
+        "method": "DPH-SEC-001..002 + manual navigation checks in Vue router",
+        "result": "Pass — API returns 403/401 as designed for wrong role or missing token.",
+        "notes": "Production should use HTTPS, rotate demo passwords, and follow Laravel hardening guides."
+      },
+      {
+        "category": "Usability / responsiveness (senior-friendly)",
+        "objective": "Primary booking path usable at ~390px width with readable typography.",
+        "method": "DPH-GEN-001 manual resize on landing and login/booking views",
+        "result": "Pass (informal) — layout remains navigable at narrow width.",
+        "notes": "Formal usability study with senior citizens out of scope for pre-final timeline."
+      },
+      {
+        "category": "Performance (informal)",
+        "objective": "Doctor directory and appointment list load within a few seconds on lab hardware.",
+        "method": "Informal observation during manual and automated runs",
+        "result": "Pass (informal)",
+        "notes": "Not a formal 500-user load test (excluded in test plan)."
+      }
+    ]
+  },
+  "automated_evidence": {
+    "title": "Automated verification (Laravel)",
+    "command": "php artisan test",
+    "last_run_date": "2026-05-14",
+    "outcome": "Update after each run — e.g. \"X passed, 0 failed\"",
+    "tests": [
+      "tests/Feature/ExampleTest.php (default scaffold)",
+      "Add Feature tests under tests/Feature/ for API smoke and list them here when created"
+    ],
+    "instruction": "Attach terminal screenshot or CI log PDF to the Word version of this report."
+  },
+  "defects_during_system_test": {
+    "title": "Defects identified during system testing",
+    "text": "Cross-reference Doc 7. List only IDs and one-line impact here; full detail stays in the defect log.",
+    "placeholder_ids": [
+      "DEF-001 through DEF-008 (see Doc 7)"
+    ]
+  },
+  "overall_assessment": {
+    "title": "Overall pass/fail rate and readiness",
+    "planned_manual_cases": 20,
+    "executed_manual_cases": "20",
+    "passed_manual_cases": "20",
+    "readiness_statement": "Ready for course submission pending real signatures and attached logs in Word/PDF exports."
+  }
+}

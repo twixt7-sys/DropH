@@ -1,0 +1,178 @@
+{
+  "compiled_into": "docs/testing/document-data",
+  "suggested_filename": "[Group2_DropH]_Doc7_DefectLog.xlsx",
+  "project": "DropH",
+  "group": "Group 2",
+  "instructions": "Course guide requires ≥8 defects across phases with evidence (screenshot filename or URL) for each. Rows below are DropH-themed samples — replace statuses/dates with your real findings or keep structure and attach evidence files under docs/testing/results-data/evidence/.",
+  "columns": [
+    "Defect ID",
+    "Title",
+    "Module / Feature",
+    "Severity",
+    "Priority",
+    "Phase Found",
+    "Steps to Reproduce",
+    "Expected Result",
+    "Actual Result",
+    "Status",
+    "Assigned To",
+    "Date Reported",
+    "Date Resolved",
+    "Evidence (file name or link)"
+  ],
+  "defects": [
+    {
+      "defect_id": "DEF-001",
+      "title": "Booking notes field overflows card on narrow mobile width",
+      "module_feature": "Patient booking UI",
+      "severity": "Medium",
+      "priority": "P2",
+      "phase_found": "System",
+      "steps_to_reproduce": [
+        "Log in as patient.",
+        "Start booking flow and enter 200+ characters in notes/reason field if present.",
+        "View confirmation step at ~375px width."
+      ],
+      "expected_result": "Text wraps within card without horizontal clipping.",
+      "actual_result": "Horizontal scroll or clipped text observed on small viewport.",
+      "status": "Open",
+      "assigned_to": "[Developer]",
+      "date_reported": "2026-05-14",
+      "date_resolved": "",
+      "evidence": "evidence_DEF-001_booking_overflow.png"
+    },
+    {
+      "defect_id": "DEF-002",
+      "title": "Date/time picker labels too small for senior readability",
+      "module_feature": "Accessibility / booking",
+      "severity": "High",
+      "priority": "P1",
+      "phase_found": "UAT",
+      "steps_to_reproduce": [
+        "Open appointment booking on phone-sized viewport.",
+        "Compare label size to body text in Group 2_copy.pdf accessibility goals."
+      ],
+      "expected_result": "Large, high-contrast labels per senior-friendly NFR.",
+      "actual_result": "Tester reported difficulty reading slot labels without zoom.",
+      "status": "In Progress",
+      "assigned_to": "[Developer]",
+      "date_reported": "2026-05-14",
+      "date_resolved": "",
+      "evidence": "evidence_DEF-002_small_labels.png"
+    },
+    {
+      "defect_id": "DEF-003",
+      "title": "Generic message on wrong password does not cite email field",
+      "module_feature": "Authentication",
+      "severity": "Medium",
+      "priority": "P2",
+      "phase_found": "System",
+      "steps_to_reproduce": [
+        "POST /api/v1/auth/login with valid email and wrong password from UI or API client."
+      ],
+      "expected_result": "User sees which field failed without leaking account existence unduly.",
+      "actual_result": "Message felt vague to non-technical testers.",
+      "status": "Resolved",
+      "assigned_to": "[Developer]",
+      "date_reported": "2026-05-13",
+      "date_resolved": "2026-05-14",
+      "evidence": "evidence_DEF-003_login_message_before_after.png"
+    },
+    {
+      "defect_id": "DEF-004",
+      "title": "Notification badge count stale until manual refresh",
+      "module_feature": "Notifications",
+      "severity": "Low",
+      "priority": "P3",
+      "phase_found": "System",
+      "steps_to_reproduce": [
+        "Trigger an action that should create a notification.",
+        "Observe header badge without refreshing page."
+      ],
+      "expected_result": "Badge updates when new notification arrives (or clear polling rules documented).",
+      "actual_result": "Count updates only after full page reload in some flows.",
+      "status": "Deferred",
+      "assigned_to": "[Developer]",
+      "date_reported": "2026-05-12",
+      "date_resolved": "",
+      "evidence": "evidence_DEF-004_badge_stale.png"
+    },
+    {
+      "defect_id": "DEF-005",
+      "title": "Admin patient list default sort confusing during UAT",
+      "module_feature": "Admin patients",
+      "severity": "Low",
+      "priority": "P3",
+      "phase_found": "UAT",
+      "steps_to_reproduce": [
+        "Create several patients or appointments.",
+        "Open admin patients view."
+      ],
+      "expected_result": "Newest or alphabetically sensible default ordering documented.",
+      "actual_result": "Staff tester could not quickly find newest registration.",
+      "status": "Open",
+      "assigned_to": "[Developer]",
+      "date_reported": "2026-05-14",
+      "date_resolved": "",
+      "evidence": "evidence_DEF-005_patient_sort.png"
+    },
+    {
+      "defect_id": "DEF-006",
+      "title": "Brief flash of admin layout before redirect when patient hits admin URL",
+      "module_feature": "Security / routing",
+      "severity": "High",
+      "priority": "P1",
+      "phase_found": "UAT",
+      "steps_to_reproduce": [
+        "Log in as patient.",
+        "Manually navigate to an admin route in the Vue app.",
+        "Observe first paint."
+      ],
+      "expected_result": "Immediate guard without sensitive chrome flash.",
+      "actual_result": "Momentary layout visible before redirect.",
+      "status": "Retested",
+      "assigned_to": "[Developer]",
+      "date_reported": "2026-05-12",
+      "date_resolved": "2026-05-14",
+      "evidence": "evidence_DEF-006_route_flash.mp4"
+    },
+    {
+      "defect_id": "DEF-007",
+      "title": "Footer overlaps primary CTA on short laptop viewport height",
+      "module_feature": "Layout / responsive",
+      "severity": "Medium",
+      "priority": "P2",
+      "phase_found": "System",
+      "steps_to_reproduce": [
+        "Open long patient dashboard or booking page.",
+        "Resize window to short height (not narrow width)."
+      ],
+      "expected_result": "Primary button remains reachable via scroll.",
+      "actual_result": "Overlap makes confirm button hard to tap.",
+      "status": "Resolved",
+      "assigned_to": "[Developer]",
+      "date_reported": "2026-05-12",
+      "date_resolved": "2026-05-14",
+      "evidence": "evidence_DEF-007_footer_overlap.png"
+    },
+    {
+      "defect_id": "DEF-008",
+      "title": "Reschedule validation error not tied to specific field in UI",
+      "module_feature": "Reschedule form",
+      "severity": "Critical",
+      "priority": "P0",
+      "phase_found": "System",
+      "steps_to_reproduce": [
+        "Attempt reschedule with slot outside doctor schedule or conflicting appointment.",
+        "Submit."
+      ],
+      "expected_result": "Inline guidance identifies which field or slot is invalid.",
+      "actual_result": "Generic toast only; user unsure how to correct.",
+      "status": "Closed",
+      "assigned_to": "[Developer]",
+      "date_reported": "2026-05-11",
+      "date_resolved": "2026-05-13",
+      "evidence": "evidence_DEF-008_reschedule_validation.png"
+    }
+  ]
+}

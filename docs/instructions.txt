@@ -1,0 +1,46 @@
+DropH — local setup for testing documentation
+==============================================
+
+This `docs/` tree is the **integrated testing pack** for the DropH repository (Group 2). It mirrors the structure of the reference `docs(unmodified)/` pack but all JSON, scripts, and generated filenames are **tailored to DropH** (Laravel + Vue hospital appointments).
+
+Regenerate Doc 2 JSON from the case builder (optional)
+--------------------------------------------------------
+If you add modules or test IDs, edit and run:
+
+  python docs/testing/scripts/_build_drop_doc2.py
+
+Then re-run sync (below) or hand-edit `02_test_cases_document.json`.
+
+Generate the seven course deliverables (Doc 1, 2, 5, 6, 7, 8, 9)
+-----------------------------------------------------------------
+From the repository root:
+
+  pip install python-docx openpyxl
+  python docs/testing/document-data/generate_documents.py
+
+Outputs land in `docs/testing/documents/` with names like `Group2_DropH_Doc1_TestPlan.docx` (see `docs/testing/document-data/manifest.json`).
+
+Optional: sync results placeholders into JSON
+-----------------------------------------------
+After you capture real test runs, you can merge canned execution summaries into `document-data` and `results-data`:
+
+  python docs/testing/scripts/sync_results_to_document_data.py
+
+Edit that script’s dictionaries to match your latest `php artisan test` / manual run notes.
+
+Prerequisites for running the app
+---------------------------------
+- PHP 8.3+, Composer, Node.js 20+
+- See repository `README.md` for `composer install`, `php artisan migrate --seed`, and `npm run dev --prefix frontend`.
+
+Typical dev URLs (from README)
+------------------------------
+- Vue UI: http://127.0.0.1:5173
+- Laravel API: http://127.0.0.1:8890 (or the port you pass to `php artisan serve`)
+
+Demo accounts are listed in `README.md` (admin@droph.test, patient@droph.test, etc.).
+
+Reference PDFs
+--------------
+- Course requirements: `docs/resources/WebApp_Testing_Documents_Requirements_Prefinal.pdf`
+- Group 2 project brief (overview / SDLC): `Group 2_copy.pdf` at repository root

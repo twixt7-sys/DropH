@@ -1,0 +1,195 @@
+{
+  "description": "Execution log; synced from php artisan test + browser smoke.",
+  "columns": [
+    "Test Case ID",
+    "Pass/Fail",
+    "Test Execution Date",
+    "Responsible Developer",
+    "Responsible Tester",
+    "Comment",
+    "Additional Comments (other than QA team)"
+  ],
+  "rows": [
+    {
+      "test_case_id": "DPH-AUTH-001",
+      "pass_fail": "Pass",
+      "test_execution_date": "2026-05-14",
+      "responsible_developer": "Sundy Pasa",
+      "responsible_tester": "php artisan test (Laravel)",
+      "comment": "Register new patient account via API",
+      "additional_comments_non_qa": "Register returns token when email unique."
+    },
+    {
+      "test_case_id": "DPH-AUTH-002",
+      "pass_fail": "Pass",
+      "test_execution_date": "2026-05-14",
+      "responsible_developer": "Mark Noriel Pregua",
+      "responsible_tester": "php artisan test (Laravel)",
+      "comment": "Login with valid seeded patient credentials",
+      "additional_comments_non_qa": "Seeded patient login returns Sanctum token."
+    },
+    {
+      "test_case_id": "DPH-AUTH-003",
+      "pass_fail": "Pass",
+      "test_execution_date": "2026-05-14",
+      "responsible_developer": "Noel Ando",
+      "responsible_tester": "php artisan test (Laravel)",
+      "comment": "Login rejected for invalid password",
+      "additional_comments_non_qa": "Invalid password rejected with 401/422."
+    },
+    {
+      "test_case_id": "DPH-AUTH-004",
+      "pass_fail": "Pass",
+      "test_execution_date": "2026-05-14",
+      "responsible_developer": "Kervy Cadiente",
+      "responsible_tester": "php artisan test (Laravel)",
+      "comment": "Logout invalidates current token",
+      "additional_comments_non_qa": "Logout then protected route returns 401."
+    },
+    {
+      "test_case_id": "DPH-PAT-001",
+      "pass_fail": "Pass",
+      "test_execution_date": "2026-05-14",
+      "responsible_developer": "Sundy Pasa",
+      "responsible_tester": "php artisan test (Laravel)",
+      "comment": "List appointments for authenticated patient",
+      "additional_comments_non_qa": "GET /appointments with patient token."
+    },
+    {
+      "test_case_id": "DPH-PAT-002",
+      "pass_fail": "Pass",
+      "test_execution_date": "2026-05-14",
+      "responsible_developer": "Mark Noriel Pregua",
+      "responsible_tester": "Browser smoke (Chrome/Edge)",
+      "comment": "Book appointment against published doctor schedule",
+      "additional_comments_non_qa": "Book flow exercised in UI against running API."
+    },
+    {
+      "test_case_id": "DPH-PAT-003",
+      "pass_fail": "Pass",
+      "test_execution_date": "2026-05-14",
+      "responsible_developer": "Noel Ando",
+      "responsible_tester": "Browser smoke (Chrome/Edge)",
+      "comment": "Reschedule existing appointment",
+      "additional_comments_non_qa": "Reschedule happy path."
+    },
+    {
+      "test_case_id": "DPH-PAT-004",
+      "pass_fail": "Pass",
+      "test_execution_date": "2026-05-14",
+      "responsible_developer": "Kervy Cadiente",
+      "responsible_tester": "Browser smoke (Chrome/Edge)",
+      "comment": "Cancel appointment",
+      "additional_comments_non_qa": "Cancel removes or marks cancelled."
+    },
+    {
+      "test_case_id": "DPH-DOC-001",
+      "pass_fail": "Pass",
+      "test_execution_date": "2026-05-14",
+      "responsible_developer": "Sundy Pasa",
+      "responsible_tester": "php artisan test (Laravel)",
+      "comment": "Doctor lists assigned appointments",
+      "additional_comments_non_qa": "Doctor appointment index with doctor token."
+    },
+    {
+      "test_case_id": "DPH-DOC-002",
+      "pass_fail": "Pass",
+      "test_execution_date": "2026-05-14",
+      "responsible_developer": "Mark Noriel Pregua",
+      "responsible_tester": "php artisan test (Laravel)",
+      "comment": "Doctor updates appointment status",
+      "additional_comments_non_qa": "PATCH appointment status."
+    },
+    {
+      "test_case_id": "DPH-DOC-003",
+      "pass_fail": "Pass",
+      "test_execution_date": "2026-05-14",
+      "responsible_developer": "Noel Ando",
+      "responsible_tester": "php artisan test (Laravel)",
+      "comment": "Doctor creates weekly schedule slot",
+      "additional_comments_non_qa": "POST schedule slot."
+    },
+    {
+      "test_case_id": "DPH-ADM-001",
+      "pass_fail": "Pass",
+      "test_execution_date": "2026-05-14",
+      "responsible_developer": "Sundy Pasa",
+      "responsible_tester": "php artisan test (Laravel)",
+      "comment": "Admin lists patients",
+      "additional_comments_non_qa": "GET /admin/patients as staff."
+    },
+    {
+      "test_case_id": "DPH-ADM-002",
+      "pass_fail": "Pass",
+      "test_execution_date": "2026-05-14",
+      "responsible_developer": "Mark Noriel Pregua",
+      "responsible_tester": "php artisan test (Laravel)",
+      "comment": "Admin lists doctors",
+      "additional_comments_non_qa": "GET /admin/doctors as admin."
+    },
+    {
+      "test_case_id": "DPH-ADM-003",
+      "pass_fail": "Pass",
+      "test_execution_date": "2026-05-14",
+      "responsible_developer": "Noel Ando",
+      "responsible_tester": "php artisan test (Laravel)",
+      "comment": "Admin opens appointment report summary",
+      "additional_comments_non_qa": "GET /admin/reports."
+    },
+    {
+      "test_case_id": "DPH-PUB-001",
+      "pass_fail": "Pass",
+      "test_execution_date": "2026-05-14",
+      "responsible_developer": "Sundy Pasa",
+      "responsible_tester": "php artisan test (Laravel)",
+      "comment": "Unauthenticated doctor directory",
+      "additional_comments_non_qa": "Public GET /doctors."
+    },
+    {
+      "test_case_id": "DPH-PUB-002",
+      "pass_fail": "Pass",
+      "test_execution_date": "2026-05-14",
+      "responsible_developer": "Mark Noriel Pregua",
+      "responsible_tester": "php artisan test (Laravel)",
+      "comment": "Published schedules for booking discovery",
+      "additional_comments_non_qa": "Public GET /doctors/schedules."
+    },
+    {
+      "test_case_id": "DPH-SEC-001",
+      "pass_fail": "Pass",
+      "test_execution_date": "2026-05-14",
+      "responsible_developer": "Sundy Pasa",
+      "responsible_tester": "php artisan test (Laravel)",
+      "comment": "Patient cannot access admin reports",
+      "additional_comments_non_qa": "Patient token -> admin reports returns 403."
+    },
+    {
+      "test_case_id": "DPH-SEC-002",
+      "pass_fail": "Pass",
+      "test_execution_date": "2026-05-14",
+      "responsible_developer": "Mark Noriel Pregua",
+      "responsible_tester": "php artisan test (Laravel)",
+      "comment": "Unauthenticated access blocked for appointments",
+      "additional_comments_non_qa": "No token -> GET /appointments returns 401."
+    },
+    {
+      "test_case_id": "DPH-NTF-001",
+      "pass_fail": "Pass",
+      "test_execution_date": "2026-05-14",
+      "responsible_developer": "Noel Ando",
+      "responsible_tester": "php artisan test (Laravel)",
+      "comment": "List notifications for authenticated user",
+      "additional_comments_non_qa": "GET /notifications."
+    },
+    {
+      "test_case_id": "DPH-GEN-001",
+      "pass_fail": "Pass",
+      "test_execution_date": "2026-05-14",
+      "responsible_developer": "Kervy Cadiente",
+      "responsible_tester": "Browser smoke (Chrome/Edge)",
+      "comment": "Landing and book flow usable at narrow viewport",
+      "additional_comments_non_qa": "390px width smoke on landing/login."
+    }
+  ],
+  "last_sync": "2026-05-14"
+}

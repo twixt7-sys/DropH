@@ -1,0 +1,61 @@
+{
+  "purpose": "DropH (Group 2) UAT business scenarios aligned with Group 2_copy.pdf scope: appointments, senior-friendly UX, doctor schedules, staff oversight, and access control.",
+  "uat_cases": [
+    {
+      "uat_id": "UAT-DPH-001",
+      "module": "Authentication",
+      "scenario_title": "Patient registers (or uses seeded account), logs out, and logs back in",
+      "role": "Patient (non-developer UAT tester)",
+      "priority": "Critical",
+      "expected_business_result": "Patient can access the app; protected routes require login; doctor/admin areas are not shown as normal patient navigation."
+    },
+    {
+      "uat_id": "UAT-DPH-002",
+      "module": "Doctor discovery",
+      "scenario_title": "Patient browses public doctor directory and published schedules to pick a slot",
+      "role": "Patient",
+      "priority": "High",
+      "expected_business_result": "Doctors and available times are understandable on a phone-width screen; no need for Postman or SQL to complete the task."
+    },
+    {
+      "uat_id": "UAT-DPH-003",
+      "module": "Booking",
+      "scenario_title": "Patient books an appointment for a valid future slot",
+      "role": "Patient",
+      "priority": "Critical",
+      "expected_business_result": "Confirmation is visible; appointment appears in patient history with correct doctor and time."
+    },
+    {
+      "uat_id": "UAT-DPH-004",
+      "module": "Changes",
+      "scenario_title": "Patient reschedules then cancels a non-critical test appointment",
+      "role": "Patient",
+      "priority": "High",
+      "expected_business_result": "Reschedule updates the time; cancel removes or marks cancelled without orphan errors."
+    },
+    {
+      "uat_id": "UAT-DPH-005",
+      "module": "Doctor workflow",
+      "scenario_title": "Doctor reviews today's appointments and updates status (e.g., completed)",
+      "role": "Doctor tester",
+      "priority": "High",
+      "expected_business_result": "Doctor sees only relevant appointments; status change saves and is visible to patient or staff as designed."
+    },
+    {
+      "uat_id": "UAT-DPH-006",
+      "module": "Staff / Admin",
+      "scenario_title": "Staff opens patient list or appointment report and locates the UAT booking",
+      "role": "Staff or Admin tester",
+      "priority": "High",
+      "expected_business_result": "Staff can find the record created during UAT; export or print not required unless implemented."
+    },
+    {
+      "uat_id": "UAT-DPH-007",
+      "module": "Access control",
+      "scenario_title": "Patient cannot open admin/staff tools; unauthenticated user cannot list private appointments",
+      "role": "Patient + Guest",
+      "priority": "Critical",
+      "expected_business_result": "UI routes and API return 401/403 as appropriate; no sensitive tables exposed to wrong role."
+    }
+  ]
+}

@@ -95,6 +95,10 @@ composer run verify
 
 Runs **`php artisan test`**, root **`npm run build`**, and **`npm run build --prefix frontend`**.
 
+## Course testing documents (Group 2)
+
+Pre-final **Doc 1, 2, 5, 6, 7, 8, 9** JSON sources and generators live under **`docs/`** (see `docs/instructions.txt`). After `pip install python-docx openpyxl`, run `python docs/testing/document-data/generate_documents.py` to emit `Group2_DropH_Doc*.docx` / `.xlsx` under `docs/testing/documents/`.
+
 ## Tests and production builds
 
 ```bash

@@ -1,0 +1,312 @@
+{
+  "compiled_into": "docs/testing/document-data",
+  "suggested_filename": "[Group2_DropH]_Doc1_TestPlan.pdf",
+  "standard": "IEEE 829-1998",
+  "project": {
+    "name": "DropH",
+    "description": "Senior-friendly hospital appointment system: Laravel 13 REST API (/api/v1) with Sanctum tokens and a Vue 3 + Vite SPA in frontend/, targeting SQLite or MySQL (see README).",
+    "group": "Group 2"
+  },
+  "sections": {
+    "test_plan_identifier": {
+      "title": "Test Plan Identifier",
+      "unique_id": "G2-DROPH-TP-2026-001",
+      "level": "Master / System test plan (pre-final)",
+      "version": "1.0",
+      "date": "2026-05-14",
+      "authors": "Sundy Pasa (Team Leader); Mark Noriel Pregua; Noel Ando; Kervy Cadiente",
+      "revision_history": [
+        {
+          "version": "1.0",
+          "date": "2026-05-14",
+          "change": "Initial test plan for DropH (aligned with Group 2_copy.pdf scope and README)."
+        }
+      ]
+    },
+    "introduction": {
+      "title": "Introduction",
+      "purpose": "Define how Group 2 verifies that DropH meets documented functional and non-functional expectations for the pre-final testing submission.",
+      "references": [
+        "docs/Project.json",
+        "README.md and system_prompt.txt",
+        "docs/resources/WebApp_Testing_Documents_Requirements_Prefinal.pdf",
+        "Group 2_copy.pdf (repository root)",
+        "routes/api.php (API surface under /api/v1)"
+      ]
+    },
+    "scope": {
+      "title": "Scope",
+      "in_scope": [
+        "Authentication: register, login, logout, /api/v1/auth/user",
+        "Patient flows: book, reschedule, cancel, list appointments; profile update",
+        "Doctor flows: list appointments, update status, CRUD on own schedules",
+        "Admin/staff: patients, doctors, appointments, reports endpoints",
+        "Public: doctor directory and published schedules (unauthenticated reads)",
+        "Notifications list and mark-read (authenticated)",
+        "Role separation (patient / doctor / staff / admin) via middleware",
+        "Responsive UI smoke on primary Vue views"
+      ],
+      "out_of_scope_for_this_test_cycle": [
+        "Full EMR, billing, pharmacy, or telemedicine (explicitly out of project scope)",
+        "Formal load test to 500 concurrent users",
+        "Production penetration test / full OWASP ASVS audit",
+        "End-to-end SMS delivery to real handsets unless gateway is configured"
+      ]
+    },
+    "test_items": {
+      "title": "Test Items",
+      "items": [
+        {
+          "name": "vue_frontend",
+          "version": "Vite dev or production build (npm run build --prefix frontend)",
+          "role": "Patient, doctor, and admin UI"
+        },
+        {
+          "name": "laravel_api",
+          "version": "Laravel app (php artisan serve)",
+          "role": "REST API /api/v1, Sanctum"
+        },
+        {
+          "name": "database",
+          "path": "SQLite (default) or MySQL per .env",
+          "role": "Persistence for users, doctors, appointments, schedules"
+        },
+        {
+          "name": "automated_tests",
+          "path": "tests/ (php artisan test)",
+          "role": "Regression smoke for API and app bootstrap"
+        }
+      ]
+    },
+    "features_to_be_tested": {
+      "title": "Features To Be Tested (user view + risk)",
+      "rows": [
+        {
+          "id": "F-AUTH",
+          "feature": "Register, login, logout, token session",
+          "risk": "H",
+          "linked_cases": "DPH-AUTH-001..004"
+        },
+        {
+          "id": "F-PAT",
+          "feature": "Patient appointments and profile",
+          "risk": "H",
+          "linked_cases": "DPH-PAT-001..004"
+        },
+        {
+          "id": "F-DOC",
+          "feature": "Doctor schedules and appointment status",
+          "risk": "H",
+          "linked_cases": "DPH-DOC-001..003"
+        },
+        {
+          "id": "F-ADM",
+          "feature": "Admin/staff lists and reports",
+          "risk": "M",
+          "linked_cases": "DPH-ADM-001..003"
+        },
+        {
+          "id": "F-PUB",
+          "feature": "Public doctor directory and schedules",
+          "risk": "M",
+          "linked_cases": "DPH-PUB-001..002"
+        },
+        {
+          "id": "F-NTF",
+          "feature": "Notifications API",
+          "risk": "M",
+          "linked_cases": "DPH-NTF-001"
+        },
+        {
+          "id": "F-SEC",
+          "feature": "RBAC: role middleware on doctor and admin routes",
+          "risk": "H",
+          "linked_cases": "DPH-SEC-001..002"
+        },
+        {
+          "id": "F-GEN",
+          "feature": "Landing and key views responsive layout",
+          "risk": "M",
+          "linked_cases": "DPH-GEN-001"
+        }
+      ]
+    },
+    "features_not_to_be_tested": {
+      "title": "Features Not To Be Tested",
+      "rows": [
+        {
+          "feature": "Online payment or billing",
+          "reason": "Out of scope per Group 2_copy.pdf and README."
+        },
+        {
+          "feature": "Full medical records or lab orders",
+          "reason": "Not implemented in this repository."
+        },
+        {
+          "feature": "Dedicated native mobile app",
+          "reason": "Responsive web only in current build."
+        }
+      ]
+    },
+    "approach": {
+      "title": "Approach / Strategy",
+      "methods": [
+        "Automated: php artisan test against the default PHPUnit/Laravel test harness.",
+        "Manual system: execute Doc 2 cases in Chrome/Edge against local UI (127.0.0.1:5173) with API on README port.",
+        "UAT: non-developer testers execute business scenarios documented in 04_uat_plan_and_report.json."
+      ],
+      "tools": [
+        "php artisan test",
+        "npm run build --prefix frontend",
+        "Browser devtools for network and console errors"
+      ],
+      "metrics": [
+        "Test case pass rate by module",
+        "Defect counts by severity",
+        "Open vs closed defects in Doc 7"
+      ]
+    },
+    "item_pass_fail_criteria": {
+      "title": "Item Pass/Fail Criteria",
+      "criteria": [
+        "A test case passes when observed UI/API behavior matches expected result with no blocking defect.",
+        "Critical failures in authentication, appointment booking, or unsafe data exposure block conditional sign-off.",
+        "Cosmetic issues alone do not fail critical path if clinical scheduling data remains correct."
+      ]
+    },
+    "suspension_and_resumption": {
+      "title": "Suspension Criteria and Resumption Requirements",
+      "suspend_if": [
+        "API unreachable or migrations not applied",
+        "Database misconfigured (.env)",
+        "Blocking defect stops all booking attempts"
+      ],
+      "resume_after": [
+        "Environment restored per README",
+        "Smoke passes: login, doctor directory load, one authenticated appointment list call"
+      ]
+    },
+    "test_deliverables": {
+      "title": "Test Deliverables",
+      "list": [
+        "This test plan (Doc 1)",
+        "Test cases + execution log (Doc 2) — 02_test_cases_document.json",
+        "System test report (Doc 5) — 03_system_test_report.json",
+        "UAT plan & report (Doc 6) — 04_uat_plan_and_report.json",
+        "Defect log (Doc 7) — 05_defect_bug_report_log.json",
+        "Regression report (Doc 8) — 06_regression_test_report.json",
+        "Test summary report (Doc 9) — 07_test_summary_report.json"
+      ]
+    },
+    "test_tasks_and_schedule": {
+      "title": "Test Tasks and Schedule (pre-final window)",
+      "tasks": [
+        {
+          "task": "Finalize test plan",
+          "owner": "Sundy Pasa",
+          "due": "2026-05-14"
+        },
+        {
+          "task": "Execute Doc 2 manual cases + log results",
+          "owner": "Kervy Cadiente (coord.) + team",
+          "due": "2026-05-14"
+        },
+        {
+          "task": "Run php artisan test + record in system report",
+          "owner": "Mark Noriel Pregua",
+          "due": "2026-05-14"
+        },
+        {
+          "task": "UAT session with external testers",
+          "owner": "Kervy Cadiente",
+          "due": "2026-05-14"
+        },
+        {
+          "task": "Regression after defect fixes",
+          "owner": "Mark Noriel Pregua + Kervy Cadiente",
+          "due": "2026-05-14"
+        },
+        {
+          "task": "Test summary + sign-offs",
+          "owner": "Sundy Pasa",
+          "due": "2026-05-14"
+        }
+      ]
+    },
+    "environmental_needs": {
+      "title": "Environmental Needs",
+      "hardware_os": "Windows 10/11 or macOS; 8 GB+ RAM recommended",
+      "software": "PHP 8.3+, Composer, Node.js 20+, Chrome or Edge",
+      "network": "localhost; Vite dev server proxies /api and /sanctum to Laravel (see frontend/.env.example)",
+      "test_data": "Seeded accounts from README (admin@droph.test, patient@droph.test, doctor@droph.test, staff@droph.test); do not use production PHI."
+    },
+    "responsibilities": {
+      "title": "Responsibilities",
+      "assignments": [
+        {
+          "role": "Test lead",
+          "person": "Sundy Pasa",
+          "duty": "Plan approval, schedule, final summary"
+        },
+        {
+          "role": "API / automated verification",
+          "person": "Mark Noriel Pregua",
+          "duty": "php artisan test runs, capture logs"
+        },
+        {
+          "role": "Manual system execution",
+          "person": "Noel Ando",
+          "duty": "Doc 2 execution log"
+        },
+        {
+          "role": "UAT coordination",
+          "person": "Kervy Cadiente",
+          "duty": "Recruit testers, collect sign-off"
+        },
+        {
+          "role": "Defect triage",
+          "person": "Kervy Cadiente",
+          "duty": "Maintain Doc 7 statuses"
+        }
+      ]
+    },
+    "staffing_and_training": {
+      "title": "Staffing and Training Needs",
+      "text": "UAT testers receive a one-page script: URLs, seeded patient login, and rules (no destructive admin actions without a DB reset plan)."
+    },
+    "risks_and_contingencies": {
+      "title": "Risks and Contingencies",
+      "rows": [
+        {
+          "risk": "Local port mismatch (5173 vs 8890)",
+          "mitigation": "Document actual ports in Doc 5 environment table; align frontend/.env with artisan serve."
+        },
+        {
+          "risk": "MySQL vs SQLite behavioral differences",
+          "mitigation": "Record which engine was used for submission; re-run critical cases if switching."
+        },
+        {
+          "risk": "Time compression before deadline",
+          "mitigation": "Prioritize authentication, booking, and RBAC first."
+        }
+      ]
+    },
+    "approvals": {
+      "title": "Approvals",
+      "sign_off_rows": [
+        {
+          "role": "Project / Test Lead",
+          "name": "________________",
+          "signature": "________________",
+          "date": "________"
+        },
+        {
+          "role": "Instructor / Evaluator (if required)",
+          "name": "________________",
+          "signature": "________________",
+          "date": "________"
+        }
+      ]
+    }
+  }
+}

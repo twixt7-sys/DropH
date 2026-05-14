@@ -1,0 +1,34 @@
+{
+  "schemaVersion": "1.0",
+  "documentType": "testing-context",
+  "project": "DropH",
+  "group": "Group 2",
+  "repository_root": "DropH (Laravel + Vue)",
+  "brief_reference": "Group 2_copy.pdf — problem statements, in/out scope, functional and non-functional requirements, Agile SDLC.",
+  "api_base": "/api/v1",
+  "primary_roles": ["patient", "doctor", "staff", "admin"],
+  "demo_accounts_readme": "README.md — admin@droph.test, patient@droph.test, doctor@droph.test, staff@droph.test (password: password after seed).",
+  "key_endpoints": [
+    "POST /auth/register, /auth/login, /auth/logout",
+    "GET /auth/user",
+    "GET /doctors, GET /doctors/schedules",
+    "GET/POST/PUT/DELETE appointments and doctor schedules per routes/api.php"
+  ],
+  "testing_commands": [
+    "php artisan test",
+    "composer run verify (if configured in composer.json)",
+    "npm run build --prefix frontend"
+  ],
+  "team": {
+    "members": [
+      { "name": "Sundy Pasa", "role": "Team Leader" },
+      { "name": "Mark Noriel Pregua", "role": "Backend / API" },
+      { "name": "Noel Ando", "role": "Frontend / UX" },
+      { "name": "Kervy Cadiente", "role": "QA / Documentation" }
+    ]
+  },
+  "evidence_locations": [
+    "docs/testing/results-data/",
+    "docs/testing/results-data/evidence/"
+  ]
+}

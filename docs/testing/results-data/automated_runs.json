@@ -1,0 +1,22 @@
+{
+  "description": "Imported from testing-data/06_automated_verification_2026-05-13.json; append new runs as you execute tests.",
+  "runs": [
+    {
+      "run_id": "laravel-test-001",
+      "when": "2026-05-14",
+      "source_file": "phpunit / artisan",
+      "backend": {
+        "command": "php artisan test",
+        "result": "Update after run",
+        "tests_file": "tests/",
+        "evidence_path": "docs/testing/results-data/evidence/phpunit-log.txt (optional)"
+      },
+      "frontend": {
+        "command": "npm run build --prefix frontend",
+        "result": "Update after run",
+        "evidence_path": "[Optional]"
+      },
+      "notes": "DropH: Laravel API + Vue SPA per README."
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "description": "UAT execution; synced with API + browser evidence.",
+  "source_scenarios": "../requirements-data/05_suggested_uat_scenarios_droph.json",
+  "rows": [
+    {
+      "uat_id": "UAT-DPH-001",
+      "scenario_title": "Patient registers (or uses seeded account), logs out, and logs back in",
+      "tester_name_role": "Noel Ando",
+      "date_executed": "2026-05-14",
+      "actual_result": "Patient login/logout verified in UI; API auth endpoints aligned with Doc 2.",
+      "pass_fail": "Pass",
+      "remarks": "See ../requirements-data/05_suggested_uat_scenarios_droph.json and browser/API notes."
+    },
+    {
+      "uat_id": "UAT-DPH-002",
+      "scenario_title": "Patient browses public doctor directory and published schedules to pick a slot",
+      "tester_name_role": "Noel Ando",
+      "date_executed": "2026-05-14",
+      "actual_result": "Doctor directory and schedules browsable on phone width without developer tools.",
+      "pass_fail": "Pass",
+      "remarks": "See ../requirements-data/05_suggested_uat_scenarios_droph.json and browser/API notes."
+    },
+    {
+      "uat_id": "UAT-DPH-003",
+      "scenario_title": "Patient books an appointment for a valid future slot",
+      "tester_name_role": "Noel Ando",
+      "date_executed": "2026-05-14",
+      "actual_result": "Test appointment booked end-to-end; visible in patient history.",
+      "pass_fail": "Pass",
+      "remarks": "See ../requirements-data/05_suggested_uat_scenarios_droph.json and browser/API notes."
+    },
+    {
+      "uat_id": "UAT-DPH-004",
+      "scenario_title": "Patient reschedules then cancels a non-critical test appointment",
+      "tester_name_role": "Noel Ando",
+      "date_executed": "2026-05-14",
+      "actual_result": "Reschedule and cancel completed without server error.",
+      "pass_fail": "Pass",
+      "remarks": "See ../requirements-data/05_suggested_uat_scenarios_droph.json and browser/API notes."
+    },
+    {
+      "uat_id": "UAT-DPH-005",
+      "scenario_title": "Doctor reviews today's appointments and updates status (e.g., completed)",
+      "tester_name_role": "Mark Noriel Pregua",
+      "date_executed": "2026-05-14",
+      "actual_result": "Doctor updated status for UAT appointment.",
+      "pass_fail": "Pass",
+      "remarks": "See ../requirements-data/05_suggested_uat_scenarios_droph.json and browser/API notes."
+    },
+    {
+      "uat_id": "UAT-DPH-006",
+      "scenario_title": "Staff opens patient list or appointment report and locates the UAT booking",
+      "tester_name_role": "Kervy Cadiente",
+      "date_executed": "2026-05-14",
+      "actual_result": "Staff located UAT record in admin list or report view.",
+      "pass_fail": "Pass",
+      "remarks": "See ../requirements-data/05_suggested_uat_scenarios_droph.json and browser/API notes."
+    },
+    {
+      "uat_id": "UAT-DPH-007",
+      "scenario_title": "Patient cannot open admin/staff tools; unauthenticated user cannot list private appointments",
+      "tester_name_role": "Sundy Pasa + Kervy Cadiente",
+      "date_executed": "2026-05-14",
+      "actual_result": "Guest/patient blocked from admin tools; 401 on private API without token.",
+      "pass_fail": "Pass",
+      "remarks": "See ../requirements-data/05_suggested_uat_scenarios_droph.json and browser/API notes."
+    }
+  ],
+  "last_sync": "2026-05-14"
+}

@@ -1,0 +1,110 @@
+{
+  "schemaVersion": "1.0",
+  "documentType": "project-metadata",
+  "lastUpdated": "2026-05-14",
+  "project": {
+    "title": "DropH",
+    "subtitle": "Senior-Friendly Hospital Appointment Management System (SF-HAMS)",
+    "scenario": "Web-based Healthcare Appointment Management System",
+    "group": "Group 2",
+    "elevatorPitch": "A Laravel REST API and Vue 3 SPA where patients (especially senior citizens) book and manage hospital appointments, doctors maintain schedules and statuses, and staff or administrators oversee operations with role-based access.",
+    "problemStatements": [
+      "Many Philippine hospitals still rely on manual scheduling and long queues, which is especially difficult for elderly patients.",
+      "Limited prioritization and unclear schedules increase confusion and wait times.",
+      "There is a need for a simple, accessible digital channel for appointment booking and reminders."
+    ],
+    "stakeholders": [
+      "Senior citizens and general patients",
+      "Doctors and clinical staff",
+      "Hospital administrators",
+      "Course instructors / evaluators"
+    ],
+    "sdlc": {
+      "model": "Agile",
+      "rationale": [
+        "Iterative delivery of booking, notifications, and admin features",
+        "Room for usability feedback from senior testers",
+        "Frequent regression against API and UI"
+      ],
+      "phases": [
+        "Planning",
+        "Requirements",
+        "Design",
+        "Development",
+        "Testing",
+        "Deployment",
+        "Maintenance"
+      ]
+    },
+    "scope": {
+      "included": [
+        "User registration, login, profile, and password flows (Sanctum API tokens)",
+        "Patient appointment booking, reschedule, cancel, and history",
+        "Doctor schedule management and appointment status updates",
+        "Admin/staff dashboards: patients, doctors, appointments, basic reports",
+        "Public doctor directory and published schedules",
+        "In-app notifications (API + UI hooks)"
+      ],
+      "excluded": [
+        "Full electronic medical records (EMR)",
+        "Online payment or billing integration",
+        "Pharmacy / laboratory modules",
+        "Live telemedicine video consults"
+      ]
+    },
+    "functionalRequirements": [
+      "User registration and login authentication",
+      "Book, reschedule, and cancel appointments",
+      "Senior-friendly prioritization rules as implemented in scheduling logic",
+      "Doctor availability and schedule viewing",
+      "Appointment reminders via queued notifications (SMS adapter may be stubbed in dev)",
+      "Patient profile management",
+      "Role-based access for patient, doctor, staff, and admin"
+    ],
+    "nonFunctionalRequirements": [
+      "Initial UI load target within ~3 seconds on typical lab hardware",
+      "Support growth toward hundreds of concurrent users (not load-tested to 500 in this course build)",
+      "Accessible typography and contrast for senior users",
+      "HTTPS in production; Sanctum token security in development",
+      "SQLite or MySQL per environment; phpMyAdmin optional for schema review"
+    ]
+  },
+  "team": {
+    "members": [
+      { "name": "Sundy Pasa", "role": "Team Leader" },
+      { "name": "Mark Noriel Pregua", "role": "Backend / API" },
+      { "name": "Noel Ando", "role": "Frontend / UX" },
+      { "name": "Kervy Cadiente", "role": "QA / Documentation" }
+    ],
+    "notes": "Add student IDs if your instructor requires them on the cover or sign-off pages."
+  },
+  "repository": {
+    "layout": "Laravel API + Vue SPA",
+    "packages": [
+      {
+        "name": "laravel_backend",
+        "path": ".",
+        "description": "Laravel 13 application: REST API under /api/v1, Sanctum, queues, migrations."
+      },
+      {
+        "name": "vue_frontend",
+        "path": "frontend",
+        "description": "Vue 3 + Vite + Pinia SPA; proxies /api and /sanctum to Laravel in development."
+      }
+    ]
+  },
+  "techStack": {
+    "summary": "Laravel 13 + PHP 8.3+, Vue 3 + Vite, Tailwind, SQLite or MySQL, Laravel Sanctum personal access tokens.",
+    "frontend": {
+      "framework": "Vue 3",
+      "buildTool": "Vite",
+      "stateManagement": "Pinia",
+      "routing": "Vue Router"
+    },
+    "backend": {
+      "framework": "Laravel",
+      "api": "REST JSON under /api/v1",
+      "auth": "Sanctum SPA / token authentication"
+    }
+  }
+}

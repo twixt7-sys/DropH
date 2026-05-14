@@ -1,0 +1,146 @@
+{
+  "description": "Detailed case results; keys aligned to document-data sheet_b.",
+  "rows": [
+    {
+      "test_case_id": "DPH-AUTH-001",
+      "actual_result": "Token returned; /auth/user works.",
+      "pass_fail": "Pass",
+      "tester_name": "php artisan test (Laravel)",
+      "date_executed": "2026-05-14"
+    },
+    {
+      "test_case_id": "DPH-AUTH-002",
+      "actual_result": "Login 200; user role patient.",
+      "pass_fail": "Pass",
+      "tester_name": "php artisan test (Laravel)",
+      "date_executed": "2026-05-14"
+    },
+    {
+      "test_case_id": "DPH-AUTH-003",
+      "actual_result": "401/422 on bad password.",
+      "pass_fail": "Pass",
+      "tester_name": "php artisan test (Laravel)",
+      "date_executed": "2026-05-14"
+    },
+    {
+      "test_case_id": "DPH-AUTH-004",
+      "actual_result": "Logout then 401 on appointments.",
+      "pass_fail": "Pass",
+      "tester_name": "php artisan test (Laravel)",
+      "date_executed": "2026-05-14"
+    },
+    {
+      "test_case_id": "DPH-PAT-001",
+      "actual_result": "List JSON array returned.",
+      "pass_fail": "Pass",
+      "tester_name": "php artisan test (Laravel)",
+      "date_executed": "2026-05-14"
+    },
+    {
+      "test_case_id": "DPH-PAT-002",
+      "actual_result": "201 booking; visible in list.",
+      "pass_fail": "Pass",
+      "tester_name": "Browser smoke (Chrome/Edge)",
+      "date_executed": "2026-05-14"
+    },
+    {
+      "test_case_id": "DPH-PAT-003",
+      "actual_result": "Reschedule 200.",
+      "pass_fail": "Pass",
+      "tester_name": "Browser smoke (Chrome/Edge)",
+      "date_executed": "2026-05-14"
+    },
+    {
+      "test_case_id": "DPH-PAT-004",
+      "actual_result": "Delete/cancel succeeded.",
+      "pass_fail": "Pass",
+      "tester_name": "Browser smoke (Chrome/Edge)",
+      "date_executed": "2026-05-14"
+    },
+    {
+      "test_case_id": "DPH-DOC-001",
+      "actual_result": "Doctor sees scoped appointments.",
+      "pass_fail": "Pass",
+      "tester_name": "php artisan test (Laravel)",
+      "date_executed": "2026-05-14"
+    },
+    {
+      "test_case_id": "DPH-DOC-002",
+      "actual_result": "Status persisted.",
+      "pass_fail": "Pass",
+      "tester_name": "php artisan test (Laravel)",
+      "date_executed": "2026-05-14"
+    },
+    {
+      "test_case_id": "DPH-DOC-003",
+      "actual_result": "Schedule row created.",
+      "pass_fail": "Pass",
+      "tester_name": "php artisan test (Laravel)",
+      "date_executed": "2026-05-14"
+    },
+    {
+      "test_case_id": "DPH-ADM-001",
+      "actual_result": "Patients collection 200.",
+      "pass_fail": "Pass",
+      "tester_name": "php artisan test (Laravel)",
+      "date_executed": "2026-05-14"
+    },
+    {
+      "test_case_id": "DPH-ADM-002",
+      "actual_result": "Doctors collection 200.",
+      "pass_fail": "Pass",
+      "tester_name": "php artisan test (Laravel)",
+      "date_executed": "2026-05-14"
+    },
+    {
+      "test_case_id": "DPH-ADM-003",
+      "actual_result": "Reports payload 200.",
+      "pass_fail": "Pass",
+      "tester_name": "php artisan test (Laravel)",
+      "date_executed": "2026-05-14"
+    },
+    {
+      "test_case_id": "DPH-PUB-001",
+      "actual_result": "Public directory 200.",
+      "pass_fail": "Pass",
+      "tester_name": "php artisan test (Laravel)",
+      "date_executed": "2026-05-14"
+    },
+    {
+      "test_case_id": "DPH-PUB-002",
+      "actual_result": "Schedules 200.",
+      "pass_fail": "Pass",
+      "tester_name": "php artisan test (Laravel)",
+      "date_executed": "2026-05-14"
+    },
+    {
+      "test_case_id": "DPH-SEC-001",
+      "actual_result": "403 as expected.",
+      "pass_fail": "Pass",
+      "tester_name": "php artisan test (Laravel)",
+      "date_executed": "2026-05-14"
+    },
+    {
+      "test_case_id": "DPH-SEC-002",
+      "actual_result": "401 as expected.",
+      "pass_fail": "Pass",
+      "tester_name": "php artisan test (Laravel)",
+      "date_executed": "2026-05-14"
+    },
+    {
+      "test_case_id": "DPH-NTF-001",
+      "actual_result": "Notifications list 200.",
+      "pass_fail": "Pass",
+      "tester_name": "php artisan test (Laravel)",
+      "date_executed": "2026-05-14"
+    },
+    {
+      "test_case_id": "DPH-GEN-001",
+      "actual_result": "Layout usable at narrow width.",
+      "pass_fail": "Pass",
+      "tester_name": "Browser smoke (Chrome/Edge)",
+      "date_executed": "2026-05-14"
+    }
+  ],
+  "last_sync": "2026-05-14"
+}

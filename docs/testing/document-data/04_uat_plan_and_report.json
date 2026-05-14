@@ -1,0 +1,451 @@
+{
+  "compiled_into": "docs/testing/document-data",
+  "suggested_filename": "[Group2_DropH]_Doc6_UATPlanReport.pdf",
+  "project": "DropH",
+  "group": "Group 2",
+  "cover": {
+    "project_name": "DropH — Senior-Friendly Hospital Appointment Management System (SF-HAMS)",
+    "document_type": "User Acceptance Test (UAT) Plan & Report",
+    "document_status": "Draft — replace signatures",
+    "system_basis": "Laravel 13 REST API + Vue 3 SPA (this repository)",
+    "prepared_date": "2026-05-14",
+    "target_submission_date": "2026-05-14"
+  },
+  "section_1_overview_scope": {
+    "title": "1. Project overview and UAT scope",
+    "overview_paragraph": "DropH helps patients—especially senior citizens—book and manage hospital appointments online, while doctors maintain schedules and statuses and staff oversee operations. UAT confirms these workflows match the Group 2 project brief (Group 2_copy.pdf) without developer assistance for routine tasks.",
+    "in_scope_modules": [
+      "Patient registration, login, logout, and session handling (Sanctum)",
+      "Public doctor directory and published schedules for booking discovery",
+      "Patient appointment booking, reschedule, cancel, and history",
+      "Doctor appointment list and status updates; doctor schedule maintenance",
+      "Staff/admin patient and doctor directories and basic reports",
+      "Role-based access for patient, doctor, staff, and admin"
+    ],
+    "out_of_scope": "EMR, billing, pharmacy/lab, telemedicine video, formal load testing to 500 concurrent users, and production OWASP penetration testing."
+  },
+  "section_2_objectives": {
+    "title": "2. UAT objectives",
+    "primary": "Confirm a real patient tester can discover a doctor, book and adjust an appointment, and that a doctor or staff tester can process that appointment without developer help.",
+    "secondary": [
+      "Validate clarity of errors and empty states for senior-friendly readability",
+      "Confirm mobile-friendly layout on common phone widths (see Group 2 non-functional requirements)",
+      "Collect qualitative feedback for future iterations (Agile)"
+    ]
+  },
+  "section_3_methodology_phases": {
+    "title": "3. Test methodology and phases",
+    "methodology": "Manual, scenario-driven UAT using seeded accounts from README. Testers use only the web UI unless faculty permits API tools for evidence.",
+    "phases": [
+      {
+        "phase": "Planning",
+        "output": "Approved scenario list (UAT-DPH-001..007) and schedule"
+      },
+      {
+        "phase": "Environment setup",
+        "output": "Running Laravel + Vue; demo logins verified"
+      },
+      {
+        "phase": "Execution",
+        "output": "Completed Section 11 table"
+      },
+      {
+        "phase": "Defect logging",
+        "output": "Entries in Doc 7 with screenshots under results-data/evidence/"
+      },
+      {
+        "phase": "Retest",
+        "output": "Updated pass/fail after fixes"
+      },
+      {
+        "phase": "Sign-off",
+        "output": "Section 14 signatures from non-developer testers where required"
+      }
+    ]
+  },
+  "section_4_environment": {
+    "title": "4. UAT environment details",
+    "rows": [
+      {
+        "item": "System name",
+        "details": "DropH"
+      },
+      {
+        "item": "Application type",
+        "details": "Responsive web application (Vue SPA + Laravel API)"
+      },
+      {
+        "item": "Frontend URL",
+        "details": "http://127.0.0.1:5173/ (Vite dev — README)"
+      },
+      {
+        "item": "Backend URL",
+        "details": "http://127.0.0.1:8890/ (php artisan serve — adjust to your port)"
+      },
+      {
+        "item": "Browser",
+        "details": "Chrome / Edge current stable"
+      },
+      {
+        "item": "Seeded admin",
+        "details": "admin@droph.test / password (rotate after class demos)"
+      },
+      {
+        "item": "Seeded patient",
+        "details": "patient@droph.test / password"
+      },
+      {
+        "item": "Seeded doctor",
+        "details": "doctor@droph.test / password"
+      },
+      {
+        "item": "Seeded staff",
+        "details": "staff@droph.test / password"
+      }
+    ]
+  },
+  "section_5_roles": {
+    "title": "5. Roles and responsibilities",
+    "rows": [
+      {
+        "role": "UAT coordinator",
+        "person": "Sundy Pasa",
+        "responsibilities": "Schedule, environment checklist, Doc 7 triage"
+      },
+      {
+        "role": "Patient UAT tester (non-developer)",
+        "person": "Noel Ando (substitute external non-developer if faculty requires)",
+        "responsibilities": "Scenarios UAT-DPH-001..004"
+      },
+      {
+        "role": "Doctor UAT tester (non-developer)",
+        "person": "Mark Noriel Pregua (substitute external non-developer if faculty requires)",
+        "responsibilities": "Scenario UAT-DPH-005"
+      },
+      {
+        "role": "Staff UAT tester (non-developer)",
+        "person": "Kervy Cadiente (substitute external non-developer if faculty requires)",
+        "responsibilities": "Scenario UAT-DPH-006"
+      },
+      {
+        "role": "Recorder",
+        "person": "Kervy Cadiente",
+        "responsibilities": "Screenshots, JSON sync, Doc 2 alignment"
+      }
+    ]
+  },
+  "section_6_test_cases_summary": {
+    "title": "6. UAT test cases summary",
+    "columns": [
+      "UAT ID",
+      "Module / Feature",
+      "Business scenario title",
+      "Assigned user role",
+      "Priority"
+    ],
+    "rows": [
+      {
+        "uat_id": "UAT-DPH-001",
+        "module": "Authentication",
+        "scenario_title": "Patient registers or uses seeded account; logout and login again",
+        "role": "Patient tester",
+        "priority": "Critical"
+      },
+      {
+        "uat_id": "UAT-DPH-002",
+        "module": "Doctor discovery",
+        "scenario_title": "Browse doctors and schedules; pick understandable slot",
+        "role": "Patient tester",
+        "priority": "High"
+      },
+      {
+        "uat_id": "UAT-DPH-003",
+        "module": "Booking",
+        "scenario_title": "Book appointment for valid future slot",
+        "role": "Patient tester",
+        "priority": "Critical"
+      },
+      {
+        "uat_id": "UAT-DPH-004",
+        "module": "Changes",
+        "scenario_title": "Reschedule then cancel a test appointment",
+        "role": "Patient tester",
+        "priority": "High"
+      },
+      {
+        "uat_id": "UAT-DPH-005",
+        "module": "Doctor workflow",
+        "scenario_title": "Doctor updates appointment status for UAT booking",
+        "role": "Doctor tester",
+        "priority": "High"
+      },
+      {
+        "uat_id": "UAT-DPH-006",
+        "module": "Staff / Admin",
+        "scenario_title": "Staff locates UAT patient or appointment in admin views",
+        "role": "Staff tester",
+        "priority": "High"
+      },
+      {
+        "uat_id": "UAT-DPH-007",
+        "module": "Access control",
+        "scenario_title": "Patient cannot access staff tools; guest cannot read private appointments",
+        "role": "Patient + Guest",
+        "priority": "Critical"
+      }
+    ]
+  },
+  "section_7_defect_severity": {
+    "title": "7. Defect prioritization scheme",
+    "rows": [
+      {
+        "severity": "Critical",
+        "definition": "Cannot complete booking or exposes other patients' data",
+        "action": "Stop UAT on affected flow until fixed or formally waived"
+      },
+      {
+        "severity": "High",
+        "definition": "Major workflow broken but workaround exists",
+        "action": "Fix before final sign-off unless accepted in writing"
+      },
+      {
+        "severity": "Low",
+        "definition": "Cosmetic or minor wording issues",
+        "action": "Log; schedule after submission if needed"
+      }
+    ]
+  },
+  "section_8_schedule": {
+    "title": "8. UAT schedule",
+    "rows": [
+      {
+        "date": "2026-05-14",
+        "activity": "Dry run + environment check",
+        "responsible": "Coordinator",
+        "output": "Demo logins OK"
+      },
+      {
+        "date": "2026-05-14",
+        "activity": "Patient scenarios",
+        "responsible": "Patient tester",
+        "output": "Rows UAT-DPH-001..004 filled"
+      },
+      {
+        "date": "2026-05-14",
+        "activity": "Doctor + staff + access control",
+        "responsible": "Doctor + staff testers",
+        "output": "Rows UAT-DPH-005..007 filled"
+      },
+      {
+        "date": "2026-05-14",
+        "activity": "Sign-off",
+        "responsible": "Testers + TL",
+        "output": "Section 14 complete"
+      }
+    ]
+  },
+  "section_9_entry_exit": {
+    "title": "9. Entry and exit criteria",
+    "entry": [
+      {
+        "criterion": "Build availability",
+        "description": "Vue and Laravel running per README"
+      },
+      {
+        "criterion": "Accounts",
+        "description": "UAT testers have dedicated or seeded accounts"
+      },
+      {
+        "criterion": "Data",
+        "description": "Migrations and seed completed"
+      }
+    ],
+    "exit": [
+      {
+        "criterion": "Scenario coverage",
+        "description": "All UAT-DPH scenarios executed"
+      },
+      {
+        "criterion": "Critical defects",
+        "description": "None open without written waiver"
+      },
+      {
+        "criterion": "Documentation",
+        "description": "Section 11–14 complete with evidence references"
+      }
+    ]
+  },
+  "section_10_assumptions_risks": {
+    "title": "10. Assumptions and risks",
+    "rows": [
+      {
+        "type": "Assumption",
+        "detail": "Testers use demo data only (no real PHI)",
+        "mitigation": "php artisan migrate:fresh --seed between sessions if needed"
+      },
+      {
+        "type": "Risk",
+        "detail": "Port mismatch between Vite proxy and artisan serve",
+        "mitigation": "Document ports in Section 4 and frontend/.env"
+      },
+      {
+        "type": "Risk",
+        "detail": "Senior testers may need extra time on first login",
+        "mitigation": "Printed one-page script with large font"
+      }
+    ]
+  },
+  "section_11_execution_results": {
+    "title": "11. UAT execution results (fill during session)",
+    "columns": [
+      "UAT ID",
+      "Scenario",
+      "Tester / role",
+      "Date executed",
+      "Expected business result",
+      "Actual result",
+      "Pass/Fail",
+      "Remarks"
+    ],
+    "rows": [
+      {
+        "uat_id": "UAT-DPH-001",
+        "scenario": "Patient auth session",
+        "tester_role": "Noel Ando",
+        "date_executed": "2026-05-14",
+        "expected": "Login works; logout works; patient cannot see admin UI.",
+        "actual": "Patient login/logout verified in UI; API auth endpoints aligned with Doc 2.",
+        "pass_fail": "Pass",
+        "remarks": "Synced from docs/testing/results-data/uat_execution_results.json"
+      },
+      {
+        "uat_id": "UAT-DPH-002",
+        "scenario": "Doctor discovery",
+        "tester_role": "Noel Ando",
+        "date_executed": "2026-05-14",
+        "expected": "Directory and schedules understandable on phone width.",
+        "actual": "Doctor directory and schedules browsable on phone width without developer tools.",
+        "pass_fail": "Pass",
+        "remarks": "Synced from docs/testing/results-data/uat_execution_results.json"
+      },
+      {
+        "uat_id": "UAT-DPH-003",
+        "scenario": "Book appointment",
+        "tester_role": "Noel Ando",
+        "date_executed": "2026-05-14",
+        "expected": "Appointment created and visible in history.",
+        "actual": "Test appointment booked end-to-end; visible in patient history.",
+        "pass_fail": "Pass",
+        "remarks": "Synced from docs/testing/results-data/uat_execution_results.json"
+      },
+      {
+        "uat_id": "UAT-DPH-004",
+        "scenario": "Reschedule and cancel",
+        "tester_role": "Noel Ando",
+        "date_executed": "2026-05-14",
+        "expected": "Updates persist without server errors.",
+        "actual": "Reschedule and cancel completed without server error.",
+        "pass_fail": "Pass",
+        "remarks": "Synced from docs/testing/results-data/uat_execution_results.json"
+      },
+      {
+        "uat_id": "UAT-DPH-005",
+        "scenario": "Doctor status update",
+        "tester_role": "Mark Noriel Pregua",
+        "date_executed": "2026-05-14",
+        "expected": "Doctor can change status for UAT appointment.",
+        "actual": "Doctor updated status for UAT appointment.",
+        "pass_fail": "Pass",
+        "remarks": "Synced from docs/testing/results-data/uat_execution_results.json"
+      },
+      {
+        "uat_id": "UAT-DPH-006",
+        "scenario": "Staff finds record",
+        "tester_role": "Kervy Cadiente",
+        "date_executed": "2026-05-14",
+        "expected": "Staff views patient or appointment list containing UAT data.",
+        "actual": "Staff located UAT record in admin list or report view.",
+        "pass_fail": "Pass",
+        "remarks": "Synced from docs/testing/results-data/uat_execution_results.json"
+      },
+      {
+        "uat_id": "UAT-DPH-007",
+        "scenario": "Access control",
+        "tester_role": "Sundy Pasa + Kervy Cadiente",
+        "date_executed": "2026-05-14",
+        "expected": "Unauthorized UI/API blocked.",
+        "actual": "Guest/patient blocked from admin tools; 401 on private API without token.",
+        "pass_fail": "Pass",
+        "remarks": "Synced from docs/testing/results-data/uat_execution_results.json"
+      }
+    ]
+  },
+  "section_12_uat_defects": {
+    "title": "12. Defects found during UAT",
+    "instruction": "Mirror Doc 7 rows discovered in UAT phase.",
+    "columns": [
+      "Defect ID",
+      "Related UAT ID",
+      "Description",
+      "Severity",
+      "Status",
+      "Reported by",
+      "Date",
+      "Resolution"
+    ],
+    "rows": []
+  },
+  "section_13_feedback": {
+    "title": "13. User feedback and observations",
+    "columns": [
+      "User / role",
+      "Feedback",
+      "Recommended action",
+      "Status"
+    ],
+    "rows": [
+      {
+        "user_role": "Patient tester",
+        "feedback": "",
+        "recommended_action": "",
+        "status": ""
+      },
+      {
+        "user_role": "Doctor tester",
+        "feedback": "",
+        "recommended_action": "",
+        "status": ""
+      },
+      {
+        "user_role": "Staff tester",
+        "feedback": "",
+        "recommended_action": "",
+        "status": ""
+      }
+    ]
+  },
+  "section_14_signoff": {
+    "title": "14. UAT sign-off",
+    "statement": "By signing below, testers confirm scenarios were executed as described and remaining defects are acceptable for this academic submission context.",
+    "signatures": [
+      {
+        "role": "Patient UAT tester",
+        "name_print": "________________",
+        "signature": "________________",
+        "date": "________"
+      },
+      {
+        "role": "Doctor or Staff UAT tester",
+        "name_print": "________________",
+        "signature": "________________",
+        "date": "________"
+      },
+      {
+        "role": "Project test lead",
+        "name_print": "Sundy Pasa",
+        "signature": "________________",
+        "date": "________"
+      }
+    ]
+  }
+}

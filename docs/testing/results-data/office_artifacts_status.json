@@ -1,0 +1,49 @@
+{
+  "description": "Track whether generated Office files have real test results filled in (vs template only). Update results_status as you complete each deliverable.",
+  "generated_from": "../document-data/generate_documents.py",
+  "artifacts": [
+    {
+      "path": "../documents/Group2_DropH_Doc1_TestPlan.docx",
+      "json_source": "../document-data/01_test_plan.json",
+      "results_status": "pending",
+      "notes": "Sign-offs and dates when final."
+    },
+    {
+      "path": "../documents/Group2_DropH_Doc2_TestCases.xlsx",
+      "json_source": "../document-data/02_test_cases_document.json",
+      "results_status": "synced",
+      "notes": "JSON updated; re-run generate_documents.py for xlsx."
+    },
+    {
+      "path": "../documents/Group2_DropH_Doc5_SystemTestReport.docx",
+      "json_source": "../document-data/03_system_test_report.json",
+      "results_status": "synced",
+      "notes": "Attach php artisan test log in Word/PDF."
+    },
+    {
+      "path": "../documents/Group2_DropH_Doc6_UATPlanReport.docx",
+      "json_source": "../document-data/04_uat_plan_and_report.json",
+      "results_status": "synced",
+      "notes": "Section 11 from uat_execution_results.json after sync."
+    },
+    {
+      "path": "../documents/Group2_DropH_Doc7_DefectLog.xlsx",
+      "json_source": "../document-data/05_defect_bug_report_log.json",
+      "results_status": "pending",
+      "notes": "Evidence files under results-data/evidence/"
+    },
+    {
+      "path": "../documents/Group2_DropH_Doc8_RegressionTestReport.docx",
+      "json_source": "../document-data/06_regression_test_report.json",
+      "results_status": "synced",
+      "notes": "Update after regression run."
+    },
+    {
+      "path": "../documents/Group2_DropH_Doc9_TestSummaryReport.docx",
+      "json_source": "../document-data/07_test_summary_report.json",
+      "results_status": "synced",
+      "notes": "Complete last per course workflow."
+    }
+  ],
+  "evidence_folder_suggestion": "docs/testing/results-data/evidence/ (store screenshots or exported logs here)"
+}

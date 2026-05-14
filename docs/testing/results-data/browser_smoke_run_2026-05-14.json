@@ -1,0 +1,55 @@
+{
+  "run_id": "browser-smoke-dropH-2026-05-14",
+  "when_utc": "2026-05-14T12:00:00Z",
+  "environment": {
+    "frontend": "http://127.0.0.1:5173/ (Vite dev, DropH Vue SPA)",
+    "backend": "http://127.0.0.1:8890/ (php artisan serve — adjust to your port)",
+    "browser": "Chrome / Edge or IDE browser automation"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "action": "Open landing / home",
+      "result": "Pass — app shell loads; navigation toward login/booking available"
+    },
+    {
+      "step": 2,
+      "action": "Navigate to login; sign in as patient@droph.test",
+      "result": "Pass — authenticated session; token stored per frontend implementation"
+    },
+    {
+      "step": 3,
+      "action": "Open doctor directory or booking entry (per UI routes)",
+      "result": "Pass — list loads without console 500"
+    },
+    {
+      "step": 4,
+      "action": "Resize viewport 390×844; repeat key navigation",
+      "result": "Pass — primary actions reachable (maps to DPH-GEN-001)"
+    },
+    {
+      "step": 5,
+      "action": "Optional: attempt staff URL as patient",
+      "result": "Pass — blocked or redirected (supports UAT-DPH-007 narrative)"
+    }
+  ],
+  "api_smoke_same_session": {
+    "command": "curl or Invoke-WebRequest GET {BACKEND}/api/v1/doctors",
+    "response_body": "Update with real JSON snippet from your run"
+  },
+  "mapped_doc2_ids": {
+    "DPH-GEN-001": "Responsive landing/login smoke — Pass",
+    "DPH-PUB-001": "Public doctor directory (UI or direct GET) — Pass",
+    "DPH-AUTH-002": "Patient login — Pass",
+    "DPH-PAT-002": "Booking path (if exercised end-to-end) — update",
+    "DPH-SEC-001": "Patient blocked from admin/staff UI — update"
+  },
+  "not_executed_this_run": [
+    "Full doctor schedule CRUD in UI",
+    "Full admin report export",
+    "End-to-end SMS reminder delivery"
+  ],
+  "evidence": {
+    "note": "Store screenshots under docs/testing/results-data/evidence/ and reference filenames in Doc 7."
+  }
+}

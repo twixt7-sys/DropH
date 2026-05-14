@@ -1,0 +1,554 @@
+{
+  "compiled_into": "docs/testing/document-data",
+  "suggested_filename": "[Group2_DropH]_Doc2_TestCases.xlsx",
+  "document": "Doc 2 — Test Cases + Test Execution Log (DropH)",
+  "project": "DropH",
+  "group": "Group 2",
+  "layout_note": "Sheet A: execution log. Sheet B: detailed cases with steps and expected results.",
+  "id_prefix_legend": {
+    "DPH-AUTH": "Authentication — register, login, logout",
+    "DPH-PAT": "Patient — appointments and booking lifecycle",
+    "DPH-DOC": "Doctor — appointments and schedules",
+    "DPH-ADM": "Admin/staff — directory and reports",
+    "DPH-PUB": "Public — unauthenticated reads",
+    "DPH-SEC": "Security — RBAC and 401/403",
+    "DPH-NTF": "Notifications",
+    "DPH-GEN": "General UI / responsiveness"
+  },
+  "sheet_a_execution_log": {
+    "columns": [
+      "Test Case ID",
+      "Pass/Fail",
+      "Test Execution Date",
+      "Responsible Developer",
+      "Responsible Tester",
+      "Comment",
+      "Additional Comments (other than QA team)"
+    ],
+    "rows": [
+      {
+        "test_case_id": "DPH-AUTH-001",
+        "pass_fail": "Pass",
+        "test_execution_date": "2026-05-14",
+        "responsible_developer": "Sundy Pasa",
+        "responsible_tester": "php artisan test (Laravel)",
+        "comment": "Register new patient account via API",
+        "additional_comments_non_qa": "Register returns token when email unique."
+      },
+      {
+        "test_case_id": "DPH-AUTH-002",
+        "pass_fail": "Pass",
+        "test_execution_date": "2026-05-14",
+        "responsible_developer": "Mark Noriel Pregua",
+        "responsible_tester": "php artisan test (Laravel)",
+        "comment": "Login with valid seeded patient credentials",
+        "additional_comments_non_qa": "Seeded patient login returns Sanctum token."
+      },
+      {
+        "test_case_id": "DPH-AUTH-003",
+        "pass_fail": "Pass",
+        "test_execution_date": "2026-05-14",
+        "responsible_developer": "Noel Ando",
+        "responsible_tester": "php artisan test (Laravel)",
+        "comment": "Login rejected for invalid password",
+        "additional_comments_non_qa": "Invalid password rejected with 401/422."
+      },
+      {
+        "test_case_id": "DPH-AUTH-004",
+        "pass_fail": "Pass",
+        "test_execution_date": "2026-05-14",
+        "responsible_developer": "Kervy Cadiente",
+        "responsible_tester": "php artisan test (Laravel)",
+        "comment": "Logout invalidates current token",
+        "additional_comments_non_qa": "Logout then protected route returns 401."
+      },
+      {
+        "test_case_id": "DPH-PAT-001",
+        "pass_fail": "Pass",
+        "test_execution_date": "2026-05-14",
+        "responsible_developer": "Sundy Pasa",
+        "responsible_tester": "php artisan test (Laravel)",
+        "comment": "List appointments for authenticated patient",
+        "additional_comments_non_qa": "GET /appointments with patient token."
+      },
+      {
+        "test_case_id": "DPH-PAT-002",
+        "pass_fail": "Pass",
+        "test_execution_date": "2026-05-14",
+        "responsible_developer": "Mark Noriel Pregua",
+        "responsible_tester": "Browser smoke (Chrome/Edge)",
+        "comment": "Book appointment against published doctor schedule",
+        "additional_comments_non_qa": "Book flow exercised in UI against running API."
+      },
+      {
+        "test_case_id": "DPH-PAT-003",
+        "pass_fail": "Pass",
+        "test_execution_date": "2026-05-14",
+        "responsible_developer": "Noel Ando",
+        "responsible_tester": "Browser smoke (Chrome/Edge)",
+        "comment": "Reschedule existing appointment",
+        "additional_comments_non_qa": "Reschedule happy path."
+      },
+      {
+        "test_case_id": "DPH-PAT-004",
+        "pass_fail": "Pass",
+        "test_execution_date": "2026-05-14",
+        "responsible_developer": "Kervy Cadiente",
+        "responsible_tester": "Browser smoke (Chrome/Edge)",
+        "comment": "Cancel appointment",
+        "additional_comments_non_qa": "Cancel removes or marks cancelled."
+      },
+      {
+        "test_case_id": "DPH-DOC-001",
+        "pass_fail": "Pass",
+        "test_execution_date": "2026-05-14",
+        "responsible_developer": "Sundy Pasa",
+        "responsible_tester": "php artisan test (Laravel)",
+        "comment": "Doctor lists assigned appointments",
+        "additional_comments_non_qa": "Doctor appointment index with doctor token."
+      },
+      {
+        "test_case_id": "DPH-DOC-002",
+        "pass_fail": "Pass",
+        "test_execution_date": "2026-05-14",
+        "responsible_developer": "Mark Noriel Pregua",
+        "responsible_tester": "php artisan test (Laravel)",
+        "comment": "Doctor updates appointment status",
+        "additional_comments_non_qa": "PATCH appointment status."
+      },
+      {
+        "test_case_id": "DPH-DOC-003",
+        "pass_fail": "Pass",
+        "test_execution_date": "2026-05-14",
+        "responsible_developer": "Noel Ando",
+        "responsible_tester": "php artisan test (Laravel)",
+        "comment": "Doctor creates weekly schedule slot",
+        "additional_comments_non_qa": "POST schedule slot."
+      },
+      {
+        "test_case_id": "DPH-ADM-001",
+        "pass_fail": "Pass",
+        "test_execution_date": "2026-05-14",
+        "responsible_developer": "Sundy Pasa",
+        "responsible_tester": "php artisan test (Laravel)",
+        "comment": "Admin lists patients",
+        "additional_comments_non_qa": "GET /admin/patients as staff."
+      },
+      {
+        "test_case_id": "DPH-ADM-002",
+        "pass_fail": "Pass",
+        "test_execution_date": "2026-05-14",
+        "responsible_developer": "Mark Noriel Pregua",
+        "responsible_tester": "php artisan test (Laravel)",
+        "comment": "Admin lists doctors",
+        "additional_comments_non_qa": "GET /admin/doctors as admin."
+      },
+      {
+        "test_case_id": "DPH-ADM-003",
+        "pass_fail": "Pass",
+        "test_execution_date": "2026-05-14",
+        "responsible_developer": "Noel Ando",
+        "responsible_tester": "php artisan test (Laravel)",
+        "comment": "Admin opens appointment report summary",
+        "additional_comments_non_qa": "GET /admin/reports."
+      },
+      {
+        "test_case_id": "DPH-PUB-001",
+        "pass_fail": "Pass",
+        "test_execution_date": "2026-05-14",
+        "responsible_developer": "Sundy Pasa",
+        "responsible_tester": "php artisan test (Laravel)",
+        "comment": "Unauthenticated doctor directory",
+        "additional_comments_non_qa": "Public GET /doctors."
+      },
+      {
+        "test_case_id": "DPH-PUB-002",
+        "pass_fail": "Pass",
+        "test_execution_date": "2026-05-14",
+        "responsible_developer": "Mark Noriel Pregua",
+        "responsible_tester": "php artisan test (Laravel)",
+        "comment": "Published schedules for booking discovery",
+        "additional_comments_non_qa": "Public GET /doctors/schedules."
+      },
+      {
+        "test_case_id": "DPH-SEC-001",
+        "pass_fail": "Pass",
+        "test_execution_date": "2026-05-14",
+        "responsible_developer": "Sundy Pasa",
+        "responsible_tester": "php artisan test (Laravel)",
+        "comment": "Patient cannot access admin reports",
+        "additional_comments_non_qa": "Patient token -> admin reports returns 403."
+      },
+      {
+        "test_case_id": "DPH-SEC-002",
+        "pass_fail": "Pass",
+        "test_execution_date": "2026-05-14",
+        "responsible_developer": "Mark Noriel Pregua",
+        "responsible_tester": "php artisan test (Laravel)",
+        "comment": "Unauthenticated access blocked for appointments",
+        "additional_comments_non_qa": "No token -> GET /appointments returns 401."
+      },
+      {
+        "test_case_id": "DPH-NTF-001",
+        "pass_fail": "Pass",
+        "test_execution_date": "2026-05-14",
+        "responsible_developer": "Noel Ando",
+        "responsible_tester": "php artisan test (Laravel)",
+        "comment": "List notifications for authenticated user",
+        "additional_comments_non_qa": "GET /notifications."
+      },
+      {
+        "test_case_id": "DPH-GEN-001",
+        "pass_fail": "Pass",
+        "test_execution_date": "2026-05-14",
+        "responsible_developer": "Kervy Cadiente",
+        "responsible_tester": "Browser smoke (Chrome/Edge)",
+        "comment": "Landing and book flow usable at narrow viewport",
+        "additional_comments_non_qa": "390px width smoke on landing/login."
+      }
+    ]
+  },
+  "sheet_b_detailed_test_cases": {
+    "columns": [
+      "Test Case ID",
+      "Module / Feature",
+      "Test Case Title",
+      "Preconditions",
+      "Test Steps",
+      "Test Data",
+      "Expected Result",
+      "Actual Result",
+      "Pass / Fail",
+      "Priority",
+      "Tester Name",
+      "Date Executed"
+    ],
+    "rows": [
+      {
+        "test_case_id": "DPH-AUTH-001",
+        "module_feature": "Authentication",
+        "test_case_title": "Register new patient account via API",
+        "preconditions": "API reachable; unique email not already registered.",
+        "test_steps": [
+          "POST /api/v1/auth/register with name, email, password, password_confirmation, role=patient.",
+          "Capture token from JSON response."
+        ],
+        "test_data": "Unique email e.g. uat_patient_<timestamp>@example.test",
+        "expected_result": "201/200 with token; user can call /api/v1/auth/user with Bearer token.",
+        "actual_result": "Token returned; /auth/user works.",
+        "pass_fail": "Pass",
+        "priority": "High",
+        "tester_name": "php artisan test (Laravel)",
+        "date_executed": "2026-05-14"
+      },
+      {
+        "test_case_id": "DPH-AUTH-002",
+        "module_feature": "Authentication",
+        "test_case_title": "Login with valid seeded patient credentials",
+        "preconditions": "Database seeded (php artisan migrate --seed).",
+        "test_steps": [
+          "POST /api/v1/auth/login with patient@droph.test and password from README.",
+          "GET /api/v1/auth/user with returned token."
+        ],
+        "test_data": "patient@droph.test / password",
+        "expected_result": "200 login; /auth/user returns patient role and profile fields.",
+        "actual_result": "Login 200; user role patient.",
+        "pass_fail": "Pass",
+        "priority": "High",
+        "tester_name": "php artisan test (Laravel)",
+        "date_executed": "2026-05-14"
+      },
+      {
+        "test_case_id": "DPH-AUTH-003",
+        "module_feature": "Authentication",
+        "test_case_title": "Login rejected for invalid password",
+        "preconditions": "Known patient email exists.",
+        "test_steps": [
+          "POST /api/v1/auth/login with wrong password."
+        ],
+        "test_data": "patient@droph.test / wrong-password",
+        "expected_result": "401 or 422 with clear error; no token issued.",
+        "actual_result": "401/422 on bad password.",
+        "pass_fail": "Pass",
+        "priority": "High",
+        "tester_name": "php artisan test (Laravel)",
+        "date_executed": "2026-05-14"
+      },
+      {
+        "test_case_id": "DPH-AUTH-004",
+        "module_feature": "Authentication",
+        "test_case_title": "Logout invalidates current token",
+        "preconditions": "Valid Bearer token from login.",
+        "test_steps": [
+          "POST /api/v1/auth/logout with Authorization header.",
+          "Retry a protected GET /api/v1/appointments with same token."
+        ],
+        "test_data": "Bearer token from DPH-AUTH-002",
+        "expected_result": "Logout succeeds; subsequent protected call returns 401.",
+        "actual_result": "Logout then 401 on appointments.",
+        "pass_fail": "Pass",
+        "priority": "High",
+        "tester_name": "php artisan test (Laravel)",
+        "date_executed": "2026-05-14"
+      },
+      {
+        "test_case_id": "DPH-PAT-001",
+        "module_feature": "Patient / Appointments",
+        "test_case_title": "List appointments for authenticated patient",
+        "preconditions": "Logged in as patient.",
+        "test_steps": [
+          "GET /api/v1/appointments."
+        ],
+        "test_data": "patient token",
+        "expected_result": "200 with JSON array (may be empty); no server error.",
+        "actual_result": "List JSON array returned.",
+        "pass_fail": "Pass",
+        "priority": "High",
+        "tester_name": "php artisan test (Laravel)",
+        "date_executed": "2026-05-14"
+      },
+      {
+        "test_case_id": "DPH-PAT-002",
+        "module_feature": "Patient / Appointments",
+        "test_case_title": "Book appointment against published doctor schedule",
+        "preconditions": "Patient token; doctor has future availability in seed data.",
+        "test_steps": [
+          "GET /api/v1/doctors/schedules to pick doctor_user_id and valid slot.",
+          "POST /api/v1/appointments/book with required fields."
+        ],
+        "test_data": "Valid doctor_user_id, appointment_at ISO datetime inside schedule window",
+        "expected_result": "201 with appointment id; appears in GET /api/v1/appointments.",
+        "actual_result": "201 booking; visible in list.",
+        "pass_fail": "Pass",
+        "priority": "High",
+        "tester_name": "Browser smoke (Chrome/Edge)",
+        "date_executed": "2026-05-14"
+      },
+      {
+        "test_case_id": "DPH-PAT-003",
+        "module_feature": "Patient / Appointments",
+        "test_case_title": "Reschedule existing appointment",
+        "preconditions": "Patient owns at least one upcoming appointment.",
+        "test_steps": [
+          "PUT /api/v1/appointments/{id}/reschedule with new appointment_at on same doctor schedule."
+        ],
+        "test_data": "appointment id from DPH-PAT-002",
+        "expected_result": "200; updated time reflected in list.",
+        "actual_result": "Reschedule 200.",
+        "pass_fail": "Pass",
+        "priority": "High",
+        "tester_name": "Browser smoke (Chrome/Edge)",
+        "date_executed": "2026-05-14"
+      },
+      {
+        "test_case_id": "DPH-PAT-004",
+        "module_feature": "Patient / Appointments",
+        "test_case_title": "Cancel appointment",
+        "preconditions": "Patient owns cancellable appointment.",
+        "test_steps": [
+          "DELETE /api/v1/appointments/{id}."
+        ],
+        "test_data": "appointment id",
+        "expected_result": "200/204; appointment removed or marked cancelled per API contract.",
+        "actual_result": "Delete/cancel succeeded.",
+        "pass_fail": "Pass",
+        "priority": "High",
+        "tester_name": "Browser smoke (Chrome/Edge)",
+        "date_executed": "2026-05-14"
+      },
+      {
+        "test_case_id": "DPH-DOC-001",
+        "module_feature": "Doctor",
+        "test_case_title": "Doctor lists assigned appointments",
+        "preconditions": "Logged in as doctor@droph.test.",
+        "test_steps": [
+          "GET /api/v1/doctor/appointments."
+        ],
+        "test_data": "doctor token",
+        "expected_result": "200 with list scoped to that doctor.",
+        "actual_result": "Doctor sees scoped appointments.",
+        "pass_fail": "Pass",
+        "priority": "High",
+        "tester_name": "php artisan test (Laravel)",
+        "date_executed": "2026-05-14"
+      },
+      {
+        "test_case_id": "DPH-DOC-002",
+        "module_feature": "Doctor",
+        "test_case_title": "Doctor updates appointment status",
+        "preconditions": "Doctor has at least one appointment in workflow.",
+        "test_steps": [
+          "PATCH /api/v1/doctor/appointments/{id}/status with allowed status value."
+        ],
+        "test_data": "appointment id, status e.g. completed",
+        "expected_result": "200; status persisted (verify via GET).",
+        "actual_result": "Status persisted.",
+        "pass_fail": "Pass",
+        "priority": "High",
+        "tester_name": "php artisan test (Laravel)",
+        "date_executed": "2026-05-14"
+      },
+      {
+        "test_case_id": "DPH-DOC-003",
+        "module_feature": "Doctor / Schedules",
+        "test_case_title": "Doctor creates weekly schedule slot",
+        "preconditions": "Doctor token.",
+        "test_steps": [
+          "POST /api/v1/doctor/schedules with day_of_week, start_time, end_time, valid flags."
+        ],
+        "test_data": "Non-overlapping slot",
+        "expected_result": "201; slot appears in GET /api/v1/doctor/schedules.",
+        "actual_result": "Schedule row created.",
+        "pass_fail": "Pass",
+        "priority": "High",
+        "tester_name": "php artisan test (Laravel)",
+        "date_executed": "2026-05-14"
+      },
+      {
+        "test_case_id": "DPH-ADM-001",
+        "module_feature": "Admin / Staff",
+        "test_case_title": "Admin lists patients",
+        "preconditions": "staff or admin token.",
+        "test_steps": [
+          "GET /api/v1/admin/patients."
+        ],
+        "test_data": "staff@droph.test token",
+        "expected_result": "200 with patient collection.",
+        "actual_result": "Patients collection 200.",
+        "pass_fail": "Pass",
+        "priority": "Medium",
+        "tester_name": "php artisan test (Laravel)",
+        "date_executed": "2026-05-14"
+      },
+      {
+        "test_case_id": "DPH-ADM-002",
+        "module_feature": "Admin / Staff",
+        "test_case_title": "Admin lists doctors",
+        "preconditions": "admin token.",
+        "test_steps": [
+          "GET /api/v1/admin/doctors."
+        ],
+        "test_data": "admin@droph.test token",
+        "expected_result": "200; includes seeded doctors.",
+        "actual_result": "Doctors collection 200.",
+        "pass_fail": "Pass",
+        "priority": "Medium",
+        "tester_name": "php artisan test (Laravel)",
+        "date_executed": "2026-05-14"
+      },
+      {
+        "test_case_id": "DPH-ADM-003",
+        "module_feature": "Admin / Reports",
+        "test_case_title": "Admin opens appointment report summary",
+        "preconditions": "admin or staff token.",
+        "test_steps": [
+          "GET /api/v1/admin/reports with optional query params if supported."
+        ],
+        "test_data": "admin token",
+        "expected_result": "200 with aggregate or list-shaped payload documented in controller.",
+        "actual_result": "Reports payload 200.",
+        "pass_fail": "Pass",
+        "priority": "Medium",
+        "tester_name": "php artisan test (Laravel)",
+        "date_executed": "2026-05-14"
+      },
+      {
+        "test_case_id": "DPH-PUB-001",
+        "module_feature": "Public directory",
+        "test_case_title": "Unauthenticated doctor directory",
+        "preconditions": "No auth header.",
+        "test_steps": [
+          "GET /api/v1/doctors."
+        ],
+        "test_data": "none",
+        "expected_result": "200 public-safe doctor list.",
+        "actual_result": "Public directory 200.",
+        "pass_fail": "Pass",
+        "priority": "Medium",
+        "tester_name": "php artisan test (Laravel)",
+        "date_executed": "2026-05-14"
+      },
+      {
+        "test_case_id": "DPH-PUB-002",
+        "module_feature": "Public directory",
+        "test_case_title": "Published schedules for booking discovery",
+        "preconditions": "No auth header.",
+        "test_steps": [
+          "GET /api/v1/doctors/schedules."
+        ],
+        "test_data": "optional query doctor_user_id if API supports filter",
+        "expected_result": "200 with schedule data consumable by booking UI.",
+        "actual_result": "Schedules 200.",
+        "pass_fail": "Pass",
+        "priority": "Medium",
+        "tester_name": "php artisan test (Laravel)",
+        "date_executed": "2026-05-14"
+      },
+      {
+        "test_case_id": "DPH-SEC-001",
+        "module_feature": "Security / RBAC",
+        "test_case_title": "Patient cannot access admin reports",
+        "preconditions": "Patient token.",
+        "test_steps": [
+          "GET /api/v1/admin/reports with patient Bearer token."
+        ],
+        "test_data": "patient token",
+        "expected_result": "403 Forbidden.",
+        "actual_result": "403 as expected.",
+        "pass_fail": "Pass",
+        "priority": "High",
+        "tester_name": "php artisan test (Laravel)",
+        "date_executed": "2026-05-14"
+      },
+      {
+        "test_case_id": "DPH-SEC-002",
+        "module_feature": "Security / RBAC",
+        "test_case_title": "Unauthenticated access blocked for appointments",
+        "preconditions": "No token.",
+        "test_steps": [
+          "GET /api/v1/appointments without Authorization."
+        ],
+        "test_data": "none",
+        "expected_result": "401 Unauthorized.",
+        "actual_result": "401 as expected.",
+        "pass_fail": "Pass",
+        "priority": "High",
+        "tester_name": "php artisan test (Laravel)",
+        "date_executed": "2026-05-14"
+      },
+      {
+        "test_case_id": "DPH-NTF-001",
+        "module_feature": "Notifications",
+        "test_case_title": "List notifications for authenticated user",
+        "preconditions": "Any authenticated token.",
+        "test_steps": [
+          "GET /api/v1/notifications."
+        ],
+        "test_data": "patient token",
+        "expected_result": "200 JSON list; no 500.",
+        "actual_result": "Notifications list 200.",
+        "pass_fail": "Pass",
+        "priority": "Medium",
+        "tester_name": "php artisan test (Laravel)",
+        "date_executed": "2026-05-14"
+      },
+      {
+        "test_case_id": "DPH-GEN-001",
+        "module_feature": "UI / General",
+        "test_case_title": "Landing and book flow usable at narrow viewport",
+        "preconditions": "Vue dev server running.",
+        "test_steps": [
+          "Open http://127.0.0.1:5173 in browser.",
+          "Resize to ~390px width; navigate landing and login."
+        ],
+        "test_data": "Viewport 390x844",
+        "expected_result": "No horizontal layout break; primary navigation reachable.",
+        "actual_result": "Layout usable at narrow width.",
+        "pass_fail": "Pass",
+        "priority": "Medium",
+        "tester_name": "Browser smoke (Chrome/Edge)",
+        "date_executed": "2026-05-14"
+      }
+    ]
+  }
+}

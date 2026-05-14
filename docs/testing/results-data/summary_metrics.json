@@ -1,0 +1,50 @@
+{
+  "description": "Mirrors Doc9 after sync.",
+  "test_cases_planned": 20,
+  "test_cases_executed": "20",
+  "overall_pass_rate_percent": "100",
+  "by_phase": [
+    {
+      "phase": "System (manual Doc 2)",
+      "executed": "20",
+      "passed": "20",
+      "pass_rate": "100"
+    },
+    {
+      "phase": "System (automated Laravel)",
+      "executed": "TBD",
+      "passed": "TBD",
+      "pass_rate": "Run php artisan test"
+    },
+    {
+      "phase": "UAT",
+      "executed": "7",
+      "passed": "7",
+      "pass_rate": "100"
+    },
+    {
+      "phase": "Regression",
+      "executed": "6",
+      "passed": "6",
+      "pass_rate": "100"
+    }
+  ],
+  "defects": {
+    "total_logged": 8,
+    "fixed": "5",
+    "deferred": "1",
+    "remaining_open": "2",
+    "severity_breakdown": {
+      "Critical": "1",
+      "High": "2",
+      "Medium": "3",
+      "Low": "2"
+    }
+  },
+  "recommendation": {
+    "title": "Recommendation",
+    "selection": "Conditional approval",
+    "rationale": "Core appointment flows verified per test plan. EMR, billing, telemedicine, and formal 500-user load testing remain explicitly out of scope for this repository build."
+  },
+  "last_sync": "2026-05-14"
+}

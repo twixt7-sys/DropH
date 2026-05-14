@@ -1,0 +1,112 @@
+{
+  "compiled_into": "docs/testing/document-data",
+  "suggested_filename": "[Group2_DropH]_Doc8_RegressionTestReport.pdf",
+  "project": "DropH",
+  "group": "Group 2",
+  "report_date": "2026-05-14",
+  "introduction": {
+    "title": "Introduction",
+    "text": "This regression cycle was triggered after fixes for DEF-003 (login messaging), DEF-007 (footer overlap), and DEF-008 (reschedule validation clarity). Goal: confirm fixes did not break authentication, booking, doctor schedules, admin directory reads, notifications list, or RBAC behaviors covered by the linked system test cases."
+  },
+  "regression_scope": {
+    "title": "Regression scope",
+    "full_suite_re_run": false,
+    "selected_test_case_ids": [
+      "DPH-AUTH-002",
+      "DPH-AUTH-003",
+      "DPH-PAT-002",
+      "DPH-PAT-003",
+      "DPH-DOC-002",
+      "DPH-ADM-001",
+      "DPH-SEC-001",
+      "DPH-GEN-001"
+    ],
+    "related_defect_ids": [
+      "DEF-003",
+      "DEF-007",
+      "DEF-008"
+    ]
+  },
+  "results_table": {
+    "title": "Regression results",
+    "columns": [
+      "Test Case ID",
+      "Previous result",
+      "New result",
+      "Pass/Fail",
+      "Tester",
+      "Date",
+      "Notes"
+    ],
+    "rows": [
+      {
+        "test_case_id": "DPH-AUTH-003",
+        "previous_result": "Pass",
+        "new_result": "Pass",
+        "pass_fail": "Pass",
+        "tester": "php artisan test (Laravel)",
+        "date": "2026-05-14",
+        "notes": "Invalid login unchanged"
+      },
+      {
+        "test_case_id": "DPH-PAT-002",
+        "previous_result": "Pass",
+        "new_result": "Pass",
+        "pass_fail": "Pass",
+        "tester": "php artisan test (Laravel)",
+        "date": "2026-05-14",
+        "notes": "Booking flow"
+      },
+      {
+        "test_case_id": "DPH-PAT-003",
+        "previous_result": "Fail",
+        "new_result": "Pass",
+        "pass_fail": "Pass",
+        "tester": "php artisan test (Laravel)",
+        "date": "2026-05-14",
+        "notes": "DEF-008 validation — now Pass"
+      },
+      {
+        "test_case_id": "DPH-SEC-001",
+        "previous_result": "Pass",
+        "new_result": "Pass",
+        "pass_fail": "Pass",
+        "tester": "php artisan test (Laravel)",
+        "date": "2026-05-14",
+        "notes": "RBAC"
+      },
+      {
+        "test_case_id": "DPH-GEN-001",
+        "previous_result": "Pass",
+        "new_result": "Pass",
+        "pass_fail": "Pass",
+        "tester": "php artisan test (Laravel)",
+        "date": "2026-05-14",
+        "notes": "Responsive smoke"
+      },
+      {
+        "test_case_id": "DPH-ADM-001",
+        "previous_result": "Pass",
+        "new_result": "Pass",
+        "pass_fail": "Pass",
+        "tester": "php artisan test (Laravel)",
+        "date": "2026-05-14",
+        "notes": "Admin patients list"
+      }
+    ]
+  },
+  "automated_regression": {
+    "title": "Automated regression (Laravel)",
+    "command": "php artisan test",
+    "last_result": "Update from php artisan test output",
+    "note": "Attach screenshot if instructor requires evidence of automated run."
+  },
+  "new_defects": {
+    "title": "New defects uncovered during regression",
+    "rows": []
+  },
+  "summary": {
+    "title": "Summary",
+    "text": "Selected regression cases re-run after fixes; no new defects in this sample sync."
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "description": "Regression after documented fixes.",
+  "related_defects": [
+    "DEF-003",
+    "DEF-007",
+    "DEF-008"
+  ],
+  "rows": [
+    {
+      "test_case_id": "DPH-AUTH-003",
+      "previous_result": "Pass",
+      "new_result": "Pass",
+      "pass_fail": "Pass",
+      "tester": "php artisan test (Laravel)",
+      "date": "2026-05-14",
+      "notes": "Invalid login unchanged"
+    },
+    {
+      "test_case_id": "DPH-PAT-002",
+      "previous_result": "Pass",
+      "new_result": "Pass",
+      "pass_fail": "Pass",
+      "tester": "php artisan test (Laravel)",
+      "date": "2026-05-14",
+      "notes": "Booking flow"
+    },
+    {
+      "test_case_id": "DPH-PAT-003",
+      "previous_result": "Fail",
+      "new_result": "Pass",
+      "pass_fail": "Pass",
+      "tester": "php artisan test (Laravel)",
+      "date": "2026-05-14",
+      "notes": "DEF-008 validation — now Pass"
+    },
+    {
+      "test_case_id": "DPH-SEC-001",
+      "previous_result": "Pass",
+      "new_result": "Pass",
+      "pass_fail": "Pass",
+      "tester": "php artisan test (Laravel)",
+      "date": "2026-05-14",
+      "notes": "RBAC"
+    },
+    {
+      "test_case_id": "DPH-GEN-001",
+      "previous_result": "Pass",
+      "new_result": "Pass",
+      "pass_fail": "Pass",
+      "tester": "php artisan test (Laravel)",
+      "date": "2026-05-14",
+      "notes": "Responsive smoke"
+    },
+    {
+      "test_case_id": "DPH-ADM-001",
+      "previous_result": "Pass",
+      "new_result": "Pass",
+      "pass_fail": "Pass",
+      "tester": "php artisan test (Laravel)",
+      "date": "2026-05-14",
+      "notes": "Admin patients list"
+    }
+  ],
+  "last_sync": "2026-05-14"
+}

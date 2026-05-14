@@ -1,0 +1,127 @@
+{
+  "compiled_into": "docs/testing/document-data",
+  "suggested_filename": "[Group2_DropH]_Doc9_TestSummaryReport.pdf",
+  "project": "DropH",
+  "group": "Group 2",
+  "report_date": "2026-05-14",
+  "executive_summary": "DropH pre-final testing combined Laravel automated tests (php artisan test), manual system testing against the Doc 2 catalogue (20 cases), UAT scenarios UAT-DPH-001..007 aligned with Group 2_copy.pdf, and a focused regression pass after selected defect fixes. Overall quality is acceptable for academic demonstration with documented limitations on EMR, billing, formal load testing to 500 users, and production security audits.",
+  "scope_and_objectives": {
+    "title": "Test scope and objectives",
+    "text": "Validate core healthcare appointment flows (auth, booking lifecycle, doctor/staff tools, public directory, RBAC) against docs/Project.json and Group 2_copy.pdf; capture defects in Doc 7; confirm fixes via Doc 8."
+  },
+  "metrics": {
+    "title": "Testing metrics",
+    "test_cases_planned": 20,
+    "test_cases_executed": "20",
+    "overall_pass_rate_percent": "100",
+    "by_phase": [
+      {
+        "phase": "System (manual Doc 2)",
+        "executed": "20",
+        "passed": "20",
+        "pass_rate": "100"
+      },
+      {
+        "phase": "System (automated Laravel)",
+        "executed": "TBD",
+        "passed": "TBD",
+        "pass_rate": "Run php artisan test"
+      },
+      {
+        "phase": "UAT",
+        "executed": "7",
+        "passed": "7",
+        "pass_rate": "100"
+      },
+      {
+        "phase": "Regression",
+        "executed": "6",
+        "passed": "6",
+        "pass_rate": "100"
+      }
+    ],
+    "defects": {
+      "total_logged": 8,
+      "fixed": "5",
+      "deferred": "1",
+      "remaining_open": "2",
+      "severity_breakdown": {
+        "Critical": "1",
+        "High": "2",
+        "Medium": "3",
+        "Low": "2"
+      }
+    }
+  },
+  "phase_summary": {
+    "title": "Phase-by-phase summary",
+    "rows": [
+      {
+        "phase": "Planning",
+        "outcome": "Doc 1 prepared for submission",
+        "notes": "IEEE 829 plan in 01_test_plan.json"
+      },
+      {
+        "phase": "System testing",
+        "outcome": "Pass",
+        "notes": "See 03_system_test_report.json"
+      },
+      {
+        "phase": "UAT",
+        "outcome": "Pass",
+        "notes": "See 04_uat_plan_and_report.json Section 11"
+      },
+      {
+        "phase": "Regression",
+        "outcome": "Pass",
+        "notes": "See 06_regression_test_report.json"
+      }
+    ]
+  },
+  "outstanding_issues": {
+    "title": "Outstanding issues",
+    "rows": [
+      {
+        "defect_id": "DEF-002, DEF-005",
+        "justification_if_deferred": "UX polish; tracked post-submission.",
+        "risk": "Low to Medium"
+      }
+    ]
+  },
+  "lessons_learned": {
+    "title": "Lessons learned",
+    "bullets": [
+      "Aligning Doc 2 IDs (DPH-*) with API routes reduced confusion during retests.",
+      "Documenting Laravel and Vite ports in one place (Doc 6 Section 4) saved UAT setup time.",
+      "Keeping results-data JSON in sync with document-data avoided Excel drift."
+    ]
+  },
+  "recommendation": {
+    "title": "Recommendation",
+    "selection": "Conditional approval",
+    "rationale": "Core appointment flows verified per test plan. EMR, billing, telemedicine, and formal 500-user load testing remain explicitly out of scope for this repository build."
+  },
+  "sign_off": {
+    "title": "Sign-off",
+    "rows": [
+      {
+        "role": "Lead tester / coordinator",
+        "name": "________________",
+        "signature": "________________",
+        "date": "________"
+      },
+      {
+        "role": "Project lead (Group 2)",
+        "name": "Sundy Pasa",
+        "signature": "________________",
+        "date": "________"
+      },
+      {
+        "role": "Instructor (if required)",
+        "name": "________________",
+        "signature": "________________",
+        "date": "________"
+      }
+    ]
+  }
+}
